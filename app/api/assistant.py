@@ -6,10 +6,12 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_db
 from app.ai.agent import run_agent
+
 from app.schemas.assistant import (
     AssistantRequest,
     AssistantResponse,
 )
+
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +27,9 @@ def ask_assistant(
     request: AssistantRequest,
     db: Session = Depends(get_db),
 ):
+
     try:
+
         result = run_agent(
             db=db,
             company_id=company_id,
@@ -36,12 +40,14 @@ def ask_assistant(
         return AssistantResponse(**result)
 
     except ValueError as exc:
+
         raise HTTPException(
             status_code=404,
             detail=str(exc),
         )
 
     except Exception:
+
         db.rollback()
 
         logger.exception(

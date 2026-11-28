@@ -1,28 +1,39 @@
 
 import json
 
+from uuid import uuid4
+
 from pydantic import ValidationError
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.ai.client import client
-from app.ai.tool_definitions import tools
+from app.ai.checkpoint import get_checkpointer
+
 from app.ai.schemas import (
     GetProductStockInput,
     GetCustomerOrdersInput,
 )
+
 from app.ai.tools import (
     get_product_stock,
     get_customer_orders,
 )
-from app.core.config import settings
 
-from sqlalchemy import select
+from app.models import (
+    Conversation,
+    ConversationMessage,
+)
 
-from app.models import Conversation, ConversationMessage
 
+from app.services.agent_execution_service import (
+    AgentExecutionService,
+)
 
-MAX_TOOL_ROUNDS = 5
+from app.domain.execution_status import ExecutionStatus
 
+# ==========================================
+# TOOL EXECUTOR
+# ==========================================
 
 def execute_tool(
     db: Session,
@@ -35,6 +46,7 @@ def execute_tool(
         parsed_arguments = json.loads(arguments)
 
         if tool_name == "get_product_stock":
+
             params = GetProductStockInput.model_validate(
                 parsed_arguments
             )
@@ -46,6 +58,7 @@ def execute_tool(
             )
 
         if tool_name == "get_customer_orders":
+
             params = GetCustomerOrdersInput.model_validate(
                 parsed_arguments
             )
@@ -58,10 +71,11 @@ def execute_tool(
 
         return {
             "success": False,
-            "message": "Unknown tool."
+            "message": "Unknown tool.",
         }
 
     except (json.JSONDecodeError, ValidationError) as exc:
+
         return {
             "success": False,
             "message": "Invalid tool arguments.",
@@ -69,8 +83,9 @@ def execute_tool(
         }
 
 
-
-
+# ==========================================
+# AGENT RUNTIME
+# ==========================================
 
 
 def run_agent(
@@ -80,18 +95,23 @@ def run_agent(
     conversation_id: int | None = None,
 ) -> dict:
 
+    from app.ai.graph import build_agent_graph
+
+    execution_service = AgentExecutionService(db)
+
     # 1. Retrieve or create conversation
 
     if conversation_id is None:
+
         conversation = Conversation(
             company_id=company_id,
         )
 
         db.add(conversation)
-        db.commit()
-        db.refresh(conversation)
+        db.flush()
 
     else:
+
         conversation = db.scalar(
             select(Conversation).where(
                 Conversation.id == conversation_id,
@@ -99,124 +119,163 @@ def run_agent(
             )
         )
 
-        if not conversation:
+        if conversation is None:
+
             raise ValueError("Conversation not found.")
 
-    # 2. Retrieve previous conversation history
+    current_conversation_id = conversation.id
+
+    # 2. Retrieve conversation history
 
     history = db.scalars(
         select(ConversationMessage)
         .where(
-            ConversationMessage.conversation_id == conversation.id
+            ConversationMessage.conversation_id
+            == current_conversation_id
         )
         .order_by(ConversationMessage.id.desc())
         .limit(20)
     ).all()
-
-    history = list(reversed(history))
 
     input_items = [
         {
             "role": message.role,
             "content": message.content,
         }
-        for message in history
+        for message in reversed(history)
     ]
 
-    # 3. Save current user message
+    # 3. Save user message
 
     db.add(
         ConversationMessage(
-            conversation_id=conversation.id,
+            conversation_id=current_conversation_id,
             role="user",
             content=user_message,
         )
     )
-    db.commit()
 
     input_items.append({
         "role": "user",
         "content": user_message,
     })
 
-    # 4. Agent instructions
+    # 4. Create execution
 
-    instructions = """
-    You are an enterprise operations assistant.
+    execution = execution_service.create_execution(
+        company_id=company_id,
+        conversation_id=current_conversation_id,
+        input_message=user_message,
+    )
 
-    You can answer questions about products, inventory,
-    customers and orders.
+    execution_id = execution.id
 
-    Rules:
-    - Use available tools when business data is required.
-    - Never invent inventory quantities or order information.
-    - Only use information returned by the tools.
-    - If a tool reports that information was not found,
-      communicate that clearly.
-    - You are a read-only assistant.
-    - Never claim that you modified business data.
-    - Answer in the same language as the user.
-    - Use previous conversation messages to understand context.
-    """
+    thread_id = execution.thread_id
 
-    # 5. Execute agent loop
+    db.commit()
 
-    for _ in range(MAX_TOOL_ROUNDS):
+    # 5. Configure graph
 
-        response = client.responses.create(
-            model=settings.openai_model,
-            instructions=instructions,
-            input=input_items,
-            tools=tools,
+    graph_config = {
+        "configurable": {
+            "thread_id": thread_id,
+        },
+        "recursion_limit": 15,
+    }
+
+    initial_state = {
+        "company_id": company_id,
+        "input_items": input_items,
+        "pending_calls": [],
+        "answer": "",
+        "tool_rounds": 0,
+    }
+
+    try:
+
+        # 6. Mark execution as running
+
+        execution_service.transition(
+            company_id=company_id,
+            execution_id=execution_id,
+            next_status=ExecutionStatus.RUNNING,
         )
 
-        function_calls = [
-            item
-            for item in response.output
-            if item.type == "function_call"
-        ]
+        db.commit()
 
-        if not function_calls:
+        # 7. Execute LangGraph
 
-            answer = response.output_text
+        with get_checkpointer() as checkpointer:
 
-            db.add(
-                ConversationMessage(
-                    conversation_id=conversation.id,
-                    role="assistant",
-                    content=answer,
-                )
+            agent_graph = build_agent_graph(
+                checkpointer=checkpointer,
+            )
+
+            result = agent_graph.invoke(
+                initial_state, # pyright: ignore[reportArgumentType]
+                context={"db": db},
+                config=graph_config, # pyright: ignore[reportArgumentType]
+            )
+
+        if result.get("__interrupt__"):
+
+            raise RuntimeError(
+                "Interrupt handling is not implemented "
+                "in the main agent yet."
+            )
+
+        answer = result["answer"]
+
+        # 8. Save assistant response
+
+        db.add(
+            ConversationMessage(
+                conversation_id=current_conversation_id,
+                role="assistant",
+                content=answer,
+            )
+        )
+
+        # 9. Mark execution as completed
+
+        execution_service.transition(
+            company_id=company_id,
+            execution_id=execution_id,
+            next_status=ExecutionStatus.COMPLETED,
+            output_message=answer,
+        )
+
+        db.commit()
+
+        return {
+            "conversation_id": current_conversation_id,
+            "execution_id": execution_id,
+            "answer": answer,
+        }
+
+    except Exception as exc:
+
+        db.rollback()
+
+        try:
+
+            execution_service.transition(
+                company_id=company_id,
+                execution_id=execution_id,
+                next_status=ExecutionStatus.FAILED,
+                error_message=type(exc).__name__,
             )
 
             db.commit()
 
-            return {
-                "conversation_id": conversation.id,
-                "answer": answer,
-            }
+        except Exception:
 
-        input_items.extend(response.output)
+            db.rollback()
 
-        for tool_call in function_calls:
+            import logging
 
-            result = execute_tool(
-                db=db,
-                company_id=company_id,
-                tool_name=tool_call.name,
-                arguments=tool_call.arguments,
+            logging.getLogger(__name__).exception(
+                "Failed to update execution status"
             )
 
-            input_items.append({
-                "type": "function_call_output",
-                "call_id": tool_call.call_id,
-                "output": json.dumps(
-                    result,
-                    ensure_ascii=False,
-                    default=str,
-                ),
-            })
-
-    raise RuntimeError(
-        "Maximum number of tool execution rounds exceeded."
-    )
-
+        raise

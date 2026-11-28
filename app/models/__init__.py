@@ -4,6 +4,7 @@ from app.models.product import Product
 from app.models.order import Order
 from app.models.order_item import OrderItem
 from app.models.conversation import Conversation, ConversationMessage
+from app.models.agent_execution import AgentExecution
 
 __all__ = [
     "Company",
@@ -12,5 +13,6 @@ __all__ = [
     "Order",
     "OrderItem",
     "Conversation",
-    "ConversationMessage"
+    "ConversationMessage",
+    "AgentExecution"
 ]

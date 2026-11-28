@@ -1,14 +1,18 @@
+
 from app.ai.tools import get_product_stock
 from app.ai.schemas import GetProductStockInput
 
 
 def test_get_product_stock(db_session):
     params = GetProductStockInput(
-        company_id=1,
         sku="PROD-001"
     )
 
-    result = get_product_stock(db_session, params)
+    result = get_product_stock(
+        db=db_session,
+        company_id=1,
+        params=params,
+    )
 
     assert result["success"] is True
     assert result["product"]["sku"] == "PROD-001"

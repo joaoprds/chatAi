@@ -5,6 +5,9 @@ from app.api.customers import router as customers_router
 from app.api.products import router as products_router
 from app.api.order import router as orders_router
 from app.api.assistant import router as assistant_router
+from app.api.agent_executions import (
+    router as agent_executions_router,
+)
 
 
 app = FastAPI(
@@ -21,6 +24,11 @@ app.include_router(
     assistant_router,
     prefix="/api/v1",
     tags=["AI Assistant"],
+)
+
+app.include_router(
+    agent_executions_router,
+    prefix="/api/v1",
 )
 
 

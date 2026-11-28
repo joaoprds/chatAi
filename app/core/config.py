@@ -13,6 +13,14 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore"
     )
+    
+    @property
+    def checkpoint_database_url(self) -> str:
+        return self.database_url.replace(
+        "postgresql+psycopg://",
+        "postgresql://",
+        1,
+    )
 
 
-settings = Settings()
+settings = Settings() # pyright: ignore[reportCallIssue]
