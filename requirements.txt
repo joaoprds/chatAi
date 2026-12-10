@@ -7,3 +7,6 @@ psycopg[binary]
 alembic
 pytest
 httpx
+openai
+langgraph
+langgraph-checkpoint-postgres
