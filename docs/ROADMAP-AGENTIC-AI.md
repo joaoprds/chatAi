@@ -2,11 +2,26 @@
 
 **Roadmap de estudo e implementação | 28 fases | 280 questões abertas | Português**
 
-## Estado e regras de execução
+## Onde retomar
 
-Base: `joaoprds/chatAi`, branch `master`. A inspeção anterior de `app/ai/agent.py` mostrou ferramentas `get_product_stock` e `get_customer_orders`, histórico de conversas, LangGraph, checkpointer e registro de execução. O fluxo principal apresenta tratamento de interrupção ainda não implementado. A instalação local e a suíte de testes não foram executadas nesta revisão. Todas as fases abaixo são pendentes de auditoria ou implementação: não presumir que funcionalidades já existem nem reescrever as que estiverem corretas.
+**10/12/2026 · Código de referência em `master`, commit `a2135d5`.** Consulte o [registro de progresso](estudos/PROGRESS.md) a cada sessão. Ele reúne as entregas, as lacunas por fase, os testes e o próximo passo. Atualize esse registro conforme o projeto avançar.
+
+**Desenvolvimento — P09, aprovação humana.** Já temos API, ferramentas de estoque e pedidos, histórico, grafo, checkpoints configurados e controle de execuções. O [protótipo de aprovação](../app/ai/hitl/graph.py) pausa, recebe a decisão e simula o resultado. O [agente principal](../app/ai/agent.py) ainda trata a interrupção como erro. A próxima entrega funcional é conectar esses fluxos e retomar a mesma execução com segurança.
+
+**Validação e estudo — P00 em andamento.** Na primeira execução da suíte, 14 testes passaram e a consulta de estoque falhou por timeout do PostgreSQL local. Primeiro reproduzir a base em banco descartável, validar migrations e repetir os testes. Aproveitar o código existente nas revisões de P01–P08. Nenhuma aprovação pessoal foi registrada.
+
+### Estado e regras de execução
 
 Objetivo: evoluir ChatAI de chatbot para plataforma de agentes empresariais confiáveis, com autonomia controlada, ferramentas, contexto, execução durável, múltiplos canais, avaliação, observabilidade e escala. Novos projetos entram como `labs/`, `services/` e `apps/` vinculados ao ChatAI. Order Intelligence e ObraMind podem integrar por contratos e adapters, sem alterações em seus repositórios.
+
+### Como ensinar durante cada implementação
+
+Em toda sessão, explicar o trabalho ao João **na conversa, em português**, além de registrar o estudo nos arquivos da fase. Seguir a ordem, os critérios de aceite e as avaliações deste roteiro.
+
+1. **Antes de alterar o código**, indicar a fase, o problema e o comportamento atual. Apresentar os conceitos, definir as siglas e mostrar um exemplo do ChatAI. Explicar a decisão proposta, suas alternativas e limitações.
+2. **Durante a implementação**, dividir a mudança em passos pequenos. Mostrar os trechos relevantes com links para os arquivos, comparar o antes e o depois e acompanhar um exemplo desde a entrada até o resultado. Explicar também o código existente que será reutilizado.
+3. **Ao testar**, mostrar o comando, o comportamento esperado e o resultado observado. Explicar o que cada teste demonstra, quais falhas ainda são possíveis e como reproduzir o exercício.
+4. **Ao encerrar**, resumir o aprendizado, as dúvidas ou lacunas e o próximo passo. Ao final da fase, aplicar a avaliação abaixo sem antecipar o gabarito.
 
 ### Gate obrigatório de cada fase
 
@@ -175,6 +190,8 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 10. Como bloquear duas retomadas simultâneas?
 
 ## P09 — Human-in-the-loop e human handoff
+**Ponto de retomada:** seguir o [plano de integração da P09](estudos/PROGRESS.md#retomada-da-p09). Preservar as consultas existentes e testar pausa, reinício e decisão sobre a mesma execução.
+
 **Nomenclaturas:** interrupt, Command(resume), approval queue, reviewer identity, maker-checker, expiry, rejection, escalation, handoff, audit trail.
 **Implementação:** corrigir tratamento de interrupção no agente principal, aprovação autenticada e persistente, expiração e console de operador; transferir contexto; usar transações fictícias.
 **Base:** https://docs.langchain.com/ · https://fastapi.tiangolo.com/
@@ -499,4 +516,4 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 
 ## Prompt inicial para Codex
 
-Leia este roadmap e todos os documentos existentes do ChatAI. Faça inventário de código, branches, migrations, dependências, endpoints e testes; preserve funcionalidades existentes e não substitua documentos anteriores. Comece P00, ou a primeira fase sem gate completo comprovado. Antes de codificar, produza BASE.md em português com teoria, exemplos, referências oficiais e critérios de aceite. Implemente somente a fase atual em branch separada, rode testes reais e registre resultados em EVIDENCIAS.md. Documente arquitetura, mudanças, limitações, comandos e rollback em IMPLEMENTACAO.md. Apresente as dez perguntas abertas sem respostas e pare até João responder. Corrija, ensine lacunas e exija nota >=8/10 e acerto dos pontos críticos. Atualize PROGRESS.md. Não avance sem aprovação pessoal, não altere master sem revisão e não use dados corporativos, sistemas financeiros reais ou recursos pagos sem autorização. Se houver bloqueio, diga exatamente o que não pôde ser realizado.
+Leia este roadmap, `docs/estudos/PROGRESS.md` e os documentos da fase. Confira o que mudou desde o último registro. Retome a primeira pendência da fase de estudo em aberto, preservando o ponto de desenvolvimento registrado. Reutilize implementações válidas e trabalhe apenas nas lacunas. Siga as regras de cada fase acima, incluindo BASE.md antes do código, branch separada, testes reais, evidências e avaliação pessoal. Ao encerrar a sessão, registre o que mudou, o que falta e a próxima ação em PROGRESS.md. Não avance sem aprovação pessoal, não altere master sem revisão e não use dados corporativos, sistemas financeiros reais ou recursos pagos sem autorização.
