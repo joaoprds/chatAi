@@ -8,7 +8,7 @@
 
 **Desenvolvimento — P09, aprovação humana.** Já temos API, ferramentas de estoque e pedidos, histórico, grafo, checkpoints configurados e controle de execuções. O [protótipo de aprovação](../app/ai/hitl/graph.py) pausa, recebe a decisão e simula o resultado. O [agente principal](../app/ai/agent.py) ainda trata a interrupção como erro. A próxima entrega funcional é conectar esses fluxos e retomar a mesma execução com segurança.
 
-**Validação e estudo — P00 em andamento.** Na primeira execução da suíte, 14 testes passaram e a consulta de estoque falhou por timeout do PostgreSQL local. Primeiro reproduzir a base em banco descartável, validar migrations e repetir os testes. Aproveitar o código existente nas revisões de P01–P08. Nenhuma aprovação pessoal foi registrada.
+**Validação e estudo — P00 aguarda avaliação pessoal.** Instalação limpa e quatro migrations validadas. Os 20 testes passaram em dois ambientes com PostgreSQL descartável e modelo simulado. Consulte a [aula](estudos/P00/BASE.md), o [laboratório](estudos/P00/IMPLEMENTACAO.md) e as [evidências](estudos/P00/EVIDENCIAS.md). O próximo passo é responder às dez questões de P00.
 
 ### Estado e regras de execução
 

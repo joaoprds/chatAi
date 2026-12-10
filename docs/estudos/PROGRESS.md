@@ -4,9 +4,11 @@ Atualizado em 10/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · 
 
 ## Próxima sessão
 
-1. **P00 em andamento.** Preparar `P00/BASE.md` e conferir a configuração de um PostgreSQL descartável. Aplicar as migrations nesse banco e criar dados sintéticos reproduzíveis para o teste de estoque.
-2. Repetir a suíte, verificar os contratos do assistente e registrar comandos, resultados e limitações em `P00/EVIDENCIAS.md`. Documentar a implementação e concluir a avaliação de P00.
-3. Revisar as fases seguintes na ordem do roteiro, aproveitando o código abaixo. A próxima integração pendente do agente é a [aprovação humana](#retomada-da-p09).
+**P00 em avaliação pessoal.** Parte técnica validada na branch local `codex/p00-baseline`, implementação `ecaecbb`. Nota pendente. A falha de estoque foi resolvida no laboratório isolado. As duas execuções finais passaram nos 20 testes. O banco de desenvolvimento não foi usado na suíte.
+
+1. Revisar [conceitos](P00/BASE.md), [laboratório](P00/IMPLEMENTACAO.md), [decisão arquitetural](P00/ADR-001.md) e [resultados](P00/EVIDENCIAS.md).
+2. Receber as dez respostas de João, corrigir cada uma com 0, 0,5 ou 1 e registrar a nota. Exigir pelo menos 8/10 e correção dos conceitos críticos. Se necessário, revisar e reaplicar avaliação equivalente.
+3. Só após aprovação, seguir para P01. Preservar o [ponto de retomada do agente em P09](#retomada-da-p09).
 
 **Avaliações.** Nenhuma nota, aprovação pessoal ou conclusão formal está documentada para P00–P27. Uma implementação parcial pode servir de exemplo e de base para os testes da fase. Registrar nota, pendências críticas e commit ou PR ao concluir cada etapa.
 
@@ -14,7 +16,7 @@ Atualizado em 10/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · 
 
 | Fase | O que encontramos | O que falta |
 |---|---|---|
-| P00 | FastAPI, serviços, repositórios, modelos, quatro migrations Alembic, Compose e pytest. API de empresas, clientes, produtos e pedidos. | Validar instalação limpa, dados de teste, migrations e contratos. |
+| P00 | FastAPI, serviços, repositórios, modelos, quatro migrations Alembic, Compose e pytest. API de empresas, clientes, produtos e pedidos. | Instalação, dados sintéticos, migrations e contratos exercitados. Falta a avaliação pessoal. |
 | P01 | Sem laboratório identificado. | Estudar fundamentos e comparar modelos de classificação e similaridade. |
 | P02 | Cliente OpenAI e chamadas do modelo no grafo. | Gateway, modelo simulado determinístico, prompts versionados, respostas tipadas e streaming. |
 | P03 | Consultas `get_product_stock` e `get_customer_orders` com entradas tipadas. | Registro de ferramentas, autorização por ação, testes negativos e ERP simulado. |
@@ -44,7 +46,7 @@ O [grafo de aprovação](../../app/ai/hitl/graph.py) simula uma ação. Os [test
 - [ ] Testar reinício entre pausa e decisão com PostgreSQL, duplicidade, concorrência, expiração e acesso por outra empresa. Conferir a consistência entre checkpoint, execução e histórico.
 - [ ] Completar o console e a transferência para atendimento humano conforme os critérios da P09.
 
-## Evidência inicial de testes
+## Histórico anterior à correção da P00
 
 Em 10/12/2026, no ambiente virtual local, executamos a suíte com o tempo de conexão limitado a dois segundos.
 
@@ -53,4 +55,4 @@ $env:PGCONNECT_TIMEOUT = '2'
 .\.venv\Scripts\python.exe -m pytest tests -q --tb=no
 ```
 
-**14 passaram e 1 falhou.** Passaram os testes de saúde da API, transições e aprovação em memória. O teste isolado [test_get_product_stock](../../tests/test_ai_tools.py) confirmou `ConnectionTimeout` em `localhost:5432`. Ele espera empresa 1, SKU `PROD-001` e estoque 100. A consulta ainda precisa ser validada com essa fixture. A persistência após reinício e o fluxo completo com o modelo permanecem sem validação nesta revisão.
+**14 passaram e 1 falhou.** Passaram os testes de saúde da API, transições e aprovação em memória. O teste isolado [test_get_product_stock](../../tests/test_ai_tools.py) confirmou `ConnectionTimeout` em `localhost:5432`. Ele espera empresa 1, SKU `PROD-001` e estoque 100. A P00 passou a preparar esse cenário e validou a consulta. A recuperação após reinício e a integração com o provedor real continuam fora dessa validação.
