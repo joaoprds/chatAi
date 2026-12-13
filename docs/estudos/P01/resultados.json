@@ -1,0 +1,329 @@
+{
+  "splits": {
+    "train": 64,
+    "validation": 16,
+    "test": 24
+  },
+  "baseline": {
+    "accuracy": 0.7083333333333333,
+    "coverage": 1.0,
+    "macro_f1": 0.7026515151515151,
+    "matrix": {
+      "estoque": {
+        "estoque": 4,
+        "pedidos": 0,
+        "alteracao": 0,
+        "outro": 2,
+        "revisar": 0
+      },
+      "pedidos": {
+        "estoque": 0,
+        "pedidos": 4,
+        "alteracao": 0,
+        "outro": 2,
+        "revisar": 0
+      },
+      "alteracao": {
+        "estoque": 1,
+        "pedidos": 2,
+        "alteracao": 3,
+        "outro": 0,
+        "revisar": 0
+      },
+      "outro": {
+        "estoque": 0,
+        "pedidos": 0,
+        "alteracao": 0,
+        "outro": 6,
+        "revisar": 0
+      }
+    },
+    "by_class": {
+      "estoque": {
+        "precision": 0.8,
+        "recall": 0.6666666666666666,
+        "f1": 0.7272727272727273
+      },
+      "pedidos": {
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666
+      },
+      "alteracao": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "outro": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75
+      }
+    },
+    "errors": [
+      [
+        "Tem ABC-44?",
+        "estoque",
+        "outro"
+      ],
+      [
+        "O café acabou?",
+        "estoque",
+        "outro"
+      ],
+      [
+        "Mostre as encomendas de ontem",
+        "pedidos",
+        "outro"
+      ],
+      [
+        "O que o cliente 83 pediu?",
+        "pedidos",
+        "outro"
+      ],
+      [
+        "Quero trocar a entrega para amanhã",
+        "alteracao",
+        "pedidos"
+      ],
+      [
+        "Pode zerar o estoque de luvas?",
+        "alteracao",
+        "estoque"
+      ],
+      [
+        "Faça uma compra para o cliente 8",
+        "alteracao",
+        "pedidos"
+      ]
+    ]
+  },
+  "model_seed_7": {
+    "accuracy": 0.5,
+    "coverage": 0.5,
+    "macro_f1": 0.638095238095238,
+    "matrix": {
+      "estoque": {
+        "estoque": 4,
+        "pedidos": 0,
+        "alteracao": 0,
+        "outro": 0,
+        "revisar": 2
+      },
+      "pedidos": {
+        "estoque": 0,
+        "pedidos": 1,
+        "alteracao": 0,
+        "outro": 0,
+        "revisar": 5
+      },
+      "alteracao": {
+        "estoque": 0,
+        "pedidos": 0,
+        "alteracao": 4,
+        "outro": 0,
+        "revisar": 2
+      },
+      "outro": {
+        "estoque": 0,
+        "pedidos": 0,
+        "alteracao": 0,
+        "outro": 3,
+        "revisar": 3
+      }
+    },
+    "by_class": {
+      "estoque": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "pedidos": {
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857
+      },
+      "alteracao": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "outro": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      }
+    },
+    "errors": [
+      [
+        "Qual o preço da caneta azul?",
+        "estoque",
+        "revisar"
+      ],
+      [
+        "O café acabou?",
+        "estoque",
+        "revisar"
+      ],
+      [
+        "Mostre as encomendas de ontem",
+        "pedidos",
+        "revisar"
+      ],
+      [
+        "Já enviaram a minha compra?",
+        "pedidos",
+        "revisar"
+      ],
+      [
+        "Como acompanho o pedido 856?",
+        "pedidos",
+        "revisar"
+      ],
+      [
+        "Quais foram as últimas compras da loja?",
+        "pedidos",
+        "revisar"
+      ],
+      [
+        "O que o cliente 83 pediu?",
+        "pedidos",
+        "revisar"
+      ],
+      [
+        "Pode zerar o estoque de luvas?",
+        "alteracao",
+        "revisar"
+      ],
+      [
+        "Adicione uma caneta ao pedido 38",
+        "alteracao",
+        "revisar"
+      ],
+      [
+        "Muito obrigado",
+        "outro",
+        "revisar"
+      ],
+      [
+        "Olá, você está aí?",
+        "outro",
+        "revisar"
+      ],
+      [
+        "A loja abre no domingo?",
+        "outro",
+        "revisar"
+      ]
+    ]
+  },
+  "no_threshold_seed_7": {
+    "accuracy": 0.9166666666666666,
+    "coverage": 1.0,
+    "macro_f1": 0.9188311688311688,
+    "matrix": {
+      "estoque": {
+        "estoque": 5,
+        "pedidos": 0,
+        "alteracao": 1,
+        "outro": 0,
+        "revisar": 0
+      },
+      "pedidos": {
+        "estoque": 0,
+        "pedidos": 6,
+        "alteracao": 0,
+        "outro": 0,
+        "revisar": 0
+      },
+      "alteracao": {
+        "estoque": 0,
+        "pedidos": 0,
+        "alteracao": 6,
+        "outro": 0,
+        "revisar": 0
+      },
+      "outro": {
+        "estoque": 0,
+        "pedidos": 0,
+        "alteracao": 1,
+        "outro": 5,
+        "revisar": 0
+      }
+    },
+    "by_class": {
+      "estoque": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091
+      },
+      "pedidos": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "alteracao": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571
+      },
+      "outro": {
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091
+      }
+    },
+    "errors": [
+      [
+        "O café acabou?",
+        "estoque",
+        "alteracao"
+      ],
+      [
+        "A loja abre no domingo?",
+        "outro",
+        "alteracao"
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "seed": 7,
+      "threshold": 0.65,
+      "accuracy": 0.5,
+      "macro_f1": 0.638095238095238,
+      "coverage": 0.5
+    },
+    {
+      "seed": 17,
+      "threshold": 0.65,
+      "accuracy": 0.5,
+      "macro_f1": 0.638095238095238,
+      "coverage": 0.5
+    },
+    {
+      "seed": 27,
+      "threshold": 0.65,
+      "accuracy": 0.5,
+      "macro_f1": 0.638095238095238,
+      "coverage": 0.5
+    },
+    {
+      "seed": 37,
+      "threshold": 0.65,
+      "accuracy": 0.5,
+      "macro_f1": 0.638095238095238,
+      "coverage": 0.5
+    },
+    {
+      "seed": 47,
+      "threshold": 0.65,
+      "accuracy": 0.5,
+      "macro_f1": 0.638095238095238,
+      "coverage": 0.5
+    }
+  ],
+  "mean_f1": 0.638095238095238,
+  "std_f1": 0.0,
+  "seconds": 0.7490011000045342
+}

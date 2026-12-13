@@ -6,7 +6,7 @@ Atualizado em 13/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · 
 
 **P00 encerrada sem prova retroativa e sem nota.** Em 13/12/2026, João definiu que as perguntas devem tratar somente das funcionalidades novas. A implementação `ecaecbb` e a documentação `b6ed785` estão na branch `codex/p00-baseline`. Os 20 testes passaram em dois ambientes. Consulte os [conceitos](P00/BASE.md), o [laboratório](P00/IMPLEMENTACAO.md) e os [resultados](P00/EVIDENCIAS.md).
 
-**Próximo estudo — P01.** Começar pelo laboratório de classificação de intenções. Explicar cada novidade e demonstrá-la antes de avaliar. As consultas existentes de estoque e pedidos podem fornecer exemplos. As perguntas devem se concentrar no classificador e nos experimentos novos.
+**P01 em estudo — classificação de intenções.** [Aula](P01/BASE.md), [laboratório](P01/IMPLEMENTACAO.md), [decisão](P01/ADR-001.md) e [resultados](P01/EVIDENCIAS.md). Implementação local em `codex/p01-intencoes`, commit `39308e2`. Passaram os 26 testes. O experimento ficou isolado da API. Próxima atividade com João: comparar mensagens com e sem negação, discutir vetores, limiar e matriz de confusão. A avaliação das novidades da P01 continua em aberto, sem nota.
 
 **Nas fases parcialmente implementadas**, avaliar apenas a parte adicionada. Por exemplo, na [P09](#retomada-da-p09), o protótipo de aprovação já existe. As perguntas poderão abordar como a nova integração retoma a execução após uma decisão.
 
@@ -15,7 +15,7 @@ Atualizado em 13/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · 
 | Fase | O que encontramos | O que falta |
 |---|---|---|
 | P00 | FastAPI, serviços, repositórios, modelos, quatro migrations Alembic, Compose e pytest. API de empresas, clientes, produtos e pedidos. | Instalação, dados sintéticos, migrations e contratos exercitados. Prova retroativa dispensada. |
-| P01 | Sem laboratório identificado. | Estudar fundamentos e comparar modelos de classificação e similaridade. |
+| P01 | Laboratório offline com 104 exemplos, tokenização, cosseno, regras, modelo linear e matriz de confusão. | Interpretar os erros com João e avaliar apenas o conteúdo novo. |
 | P02 | Cliente OpenAI e chamadas do modelo no grafo. | Gateway, modelo simulado determinístico, prompts versionados, respostas tipadas e streaming. |
 | P03 | Consultas `get_product_stock` e `get_customer_orders` com entradas tipadas. | Registro de ferramentas, autorização por ação, testes negativos e ERP simulado. |
 | P04–P05 | Sem pipeline RAG identificado. | Ingestão, recuperação com isolamento, citações e avaliação de busca. |

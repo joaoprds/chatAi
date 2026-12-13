@@ -8,7 +8,7 @@
 
 **Desenvolvimento — P09, aprovação humana.** Já temos API, ferramentas de estoque e pedidos, histórico, grafo, checkpoints configurados e controle de execuções. O [protótipo de aprovação](../app/ai/hitl/graph.py) pausa, recebe a decisão e simula o resultado. O [agente principal](../app/ai/agent.py) ainda trata a interrupção como erro. A próxima entrega funcional é conectar esses fluxos e retomar a mesma execução com segurança.
 
-**P00 encerrada sem prova retroativa.** Os 20 testes passaram em dois ambientes com PostgreSQL descartável e modelo simulado. Consulte a [aula](estudos/P00/BASE.md), o [laboratório](estudos/P00/IMPLEMENTACAO.md) e as [evidências](estudos/P00/EVIDENCIAS.md). O próximo estudo é o laboratório de classificação de intenções da P01.
+**P01 em estudo.** A P00 foi encerrada sem prova retroativa. Retomar a [aula sobre intenções](estudos/P01/BASE.md) e o [laboratório](estudos/P01/IMPLEMENTACAO.md) pelo caso da negação. Comparar as previsões e interpretar a [matriz de confusão](estudos/P01/EVIDENCIAS.md) antes da avaliação.
 
 ### Estado e regras de execução
 
