@@ -8,7 +8,7 @@
 
 **Desenvolvimento — P09, aprovação humana.** Já temos API, ferramentas de estoque e pedidos, histórico, grafo, checkpoints configurados e controle de execuções. O [protótipo de aprovação](../app/ai/hitl/graph.py) pausa, recebe a decisão e simula o resultado. O [agente principal](../app/ai/agent.py) ainda trata a interrupção como erro. A próxima entrega funcional é conectar esses fluxos e retomar a mesma execução com segurança.
 
-**Validação e estudo — P00 aguarda avaliação pessoal.** Instalação limpa e quatro migrations validadas. Os 20 testes passaram em dois ambientes com PostgreSQL descartável e modelo simulado. Consulte a [aula](estudos/P00/BASE.md), o [laboratório](estudos/P00/IMPLEMENTACAO.md) e as [evidências](estudos/P00/EVIDENCIAS.md). O próximo passo é responder às dez questões de P00.
+**P00 encerrada sem prova retroativa.** Os 20 testes passaram em dois ambientes com PostgreSQL descartável e modelo simulado. Consulte a [aula](estudos/P00/BASE.md), o [laboratório](estudos/P00/IMPLEMENTACAO.md) e as [evidências](estudos/P00/EVIDENCIAS.md). O próximo estudo é o laboratório de classificação de intenções da P01.
 
 ### Estado e regras de execução
 
@@ -21,7 +21,7 @@ Em toda sessão, explicar o trabalho ao João **na conversa, em português**, al
 1. **Antes de alterar o código**, indicar a fase, o problema e o comportamento atual. Apresentar os conceitos, definir as siglas e mostrar um exemplo do ChatAI. Explicar a decisão proposta, suas alternativas e limitações.
 2. **Durante a implementação**, dividir a mudança em passos pequenos. Mostrar os trechos relevantes com links para os arquivos, comparar o antes e o depois e acompanhar um exemplo desde a entrada até o resultado. Explicar também o código existente que será reutilizado.
 3. **Ao testar**, mostrar o comando, o comportamento esperado e o resultado observado. Explicar o que cada teste demonstra, quais falhas ainda são possíveis e como reproduzir o exercício.
-4. **Ao encerrar**, resumir o aprendizado, as dúvidas ou lacunas e o próximo passo. Ao final da fase, aplicar a avaliação abaixo sem antecipar o gabarito.
+4. **Ao encerrar**, resumir o aprendizado, as dúvidas ou lacunas e o próximo passo. Ao final da fase, avaliar apenas as funcionalidades novas implementadas com João, sem antecipar o gabarito.
 
 ### Gate obrigatório de cada fase
 
@@ -29,8 +29,9 @@ Em toda sessão, explicar o trabalho ao João **na conversa, em português**, al
 2. **Antes do código**, criar `docs/estudos/Pxx/BASE.md`: teoria em português, nomenclaturas, exemplos, documentação oficial consultada com versão/data, arquitetura, decisões e trade-offs, ameaças, pré-requisitos, critérios de aceite.
 3. Implementar a fatia vertical com testes unitários, integração, negativos e E2E/contrato quando aplicáveis. Usar dados sintéticos, mocks explícitos, dependências versionadas e migrations seguras. Não usar credenciais ou dados corporativos reais.
 4. Executar testes e registrar comandos, saídas, commit, métricas e limitações em `docs/estudos/Pxx/EVIDENCIAS.md`. Não inventar testes, resultados ou escala. Registrar arquitetura, exemplos, decisões e rollback em `IMPLEMENTACAO.md` e ADRs.
-5. Aplicar ao João as **10 perguntas abertas da fase**, sem gabarito antecipado. Pontuação por questão: 0 incorreta, 0,5 parcial, 1 correta. Exigir pelo menos 8/10 e correção dos conceitos críticos de segurança/confiabilidade; se insuficiente, revisar e aplicar nova prova equivalente. A prova pessoal não substitui os testes de código.
-6. Atualizar `docs/estudos/PROGRESS.md` com fase, status, PR/commit, evidências, nota, bloqueios. Só marcar DONE com implementação, testes, documentação e aprovação pessoal. Se faltar acesso, marcar BLOCKED. Não avançar sozinho além do gate pessoal.
+5. **Avaliar somente funcionalidades novas.** Ao iniciar a fase, distinguir o que já existe do que será desenvolvido. Adaptar as 10 perguntas abertas ao que foi implementado e explicado na fase. Em uma funcionalidade parcial, cobrar somente a parte acrescentada. O banco de questões abaixo serve de referência. Substituir perguntas sobre conteúdo anterior por situações concretas da nova entrega. Se a fase só revisar ou validar o que já existia, dispensar a prova.
+6. Quando houver prova, atribuir 0, 0,5 ou 1 por resposta. Exigir 8/10 e correção dos conceitos críticos de segurança e confiabilidade. Se necessário, revisar e reaplicar prova equivalente. Aguardar a aprovação antes de avançar.
+7. Registrar em `docs/estudos/PROGRESS.md` fase, implementação, testes, documentação, PR ou commit, evidências e bloqueios. Registrar a nota quando houver avaliação ou a dispensa sem nota. A dispensa não elimina os testes técnicos.
 
 ### Ordem
 
@@ -41,7 +42,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** inventariar projeto local/GitHub, dependências e contratos; criar ambiente reproduzível com dados sintéticos; executar suíte e registrar comportamento atual de `/assistant`, estoque e pedidos; corrigir divergências incrementalmente.
 **Base:** https://fastapi.tiangolo.com/ · https://docs.pytest.org/ · https://alembic.sqlalchemy.org/ · https://docs.docker.com/
 **Aceite:** instalação limpa, migrations em banco descartável, smoke tests, contratos preservados, falhas preexistentes registradas.
-**Prova:**
+**Revisão opcional da P00, sem nota**
 1. O que é baseline e como comprová-lo?
 2. Por que fixar dependências?
 3. O que deve constar em um ADR?
@@ -58,7 +59,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** laboratório de classificação de intenções, similaridade vetorial, tokenização e inferência; comparar baseline simples com modelo pequeno; documentar generalização e limitações.
 **Base:** https://pytorch.org/tutorials/ · https://huggingface.co/learn/llm-course/ · https://scikit-learn.org/stable/
 **Aceite:** dataset sintético separado em treino/validação/teste, matriz de confusão, seeds, custo e variabilidade documentados.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. O que é produto escalar?
 2. O que é overfitting?
 3. Por que separar treino, validação e teste?
@@ -75,7 +76,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** gateway independente de fornecedor, fake determinístico, prompts versionados, saídas tipadas e streaming; manter contrato existente.
 **Base:** https://platform.openai.com/docs/ · https://docs.pydantic.dev/ · https://docs.langchain.com/
 **Aceite:** schema inválido, timeout, cancelamento, stream parcial, mock, tokens/custo; nenhum segredo em logs.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. System prompt versus mensagem do usuário?
 2. O que few-shot resolve?
 3. O que é context window?
@@ -92,7 +93,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** evoluir ferramentas atuais, registro tipado, autorização por ferramenta e ERP sandbox; modelo solicita, código valida e executa. Separar efeitos externos do raciocínio.
 **Base:** https://platform.openai.com/docs/ · https://docs.pydantic.dev/ · https://fastapi.tiangolo.com/
 **Aceite:** tool desconhecida, parâmetros inválidos, acesso cruzado, tentativa de SQL arbitrário, erro externo e regressão de leitura.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Quem executa efetivamente a ferramenta?
 2. Tool calling versus resposta textual?
 3. Read tools versus write tools?
@@ -109,7 +110,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** pipeline de documentos sintéticos com fonte/página/tenant, hash, ingestão incremental, versões, atualização, exclusão e reindexação; OCR apenas quando necessário.
 **Base:** https://github.com/pgvector/pgvector · https://docs.langchain.com/ · https://www.postgresql.org/docs/
 **Aceite:** duplicatas, atualização, exclusão, arquivo inválido, scan, isolamento e recuperação rastreável.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. ETL versus ELT?
 2. Quando usar OCR?
 3. Como escolher chunk size?
@@ -126,7 +127,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** comparar pgvector e full-text search, fusão e rerank; filtro de acesso antes da recuperação; citações verificáveis; abstention; labs de CRAG/GraphRAG com comparação objetiva.
 **Base:** https://github.com/pgvector/pgvector · https://www.postgresql.org/docs/current/textsearch.html · https://docs.langchain.com/
 **Aceite:** dataset rotulado, Recall@k/MRR/nDCG, p95, custo, ausência de fonte, isolamento e comparação baseline.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Dense retrieval versus BM25?
 2. Quando combinar buscas?
 3. O que RRF combina?
@@ -143,7 +144,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** context builder com prioridades, sumarização rastreável, memória opt-in fictícia, isolamento por tenant, expiração e exclusão. Separar memória conversacional de checkpoint.
 **Base:** https://docs.langchain.com/ · https://platform.openai.com/docs/ · https://genai.owasp.org/
 **Aceite:** contexto excedido, resumo contraditório, fato crítico, dados sensíveis, memória cruzada, poisoning e deleção.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Context versus prompt engineering?
 2. Como definir token budget?
 3. Quando sumarizar?
@@ -160,7 +161,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** evoluir grafo existente com rotas RAG, consulta e esclarecimento; planejar de forma limitada; regras críticas determinísticas, diagramas e orçamento de passos.
 **Base:** https://docs.langchain.com/ · https://www.anthropic.com/research/building-effective-agents
 **Aceite:** rotas, loop bloqueado, falha de tool, paralelismo independente e regressão.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Agente versus workflow?
 2. O que é StateGraph?
 3. Como funcionam conditional edges?
@@ -177,7 +178,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** auditar runtime atual; persistir checkpoints, controlar passos/custo, cancelar e retomar; separar efeitos externos e estado de execução; bloquear retomada concorrente.
 **Base:** https://docs.langchain.com/ · https://docs.python.org/3/library/asyncio.html
 **Aceite:** restart, replay, falha após checkpoint, concorrência, cancelamento e limite excedido.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Framework versus harness?
 2. Runtime versus modelo?
 3. O que persistir no checkpoint?
@@ -196,7 +197,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** corrigir tratamento de interrupção no agente principal, aprovação autenticada e persistente, expiração e console de operador; transferir contexto; usar transações fictícias.
 **Base:** https://docs.langchain.com/ · https://fastapi.tiangolo.com/
 **Aceite:** aprovar/rejeitar/expirar, acesso negado, replay, reinício, duplicidade e transferência.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. HITL versus handoff?
 2. Quando usar interrupt?
 3. Como retomar com Command?
@@ -213,7 +214,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** ERP sandbox com pedido fictício; regras fora do LLM, chave lógica estável, outbox/inbox e reconciliação de resultados desconhecidos. Não realizar compras reais.
 **Base:** https://microservices.io/patterns/data/transactional-outbox.html · https://www.postgresql.org/docs/ · https://learn.microsoft.com/azure/architecture/patterns/
 **Aceite:** falha antes/depois de commit, retry, concorrência, duplicação, timeout ambíguo, compensação e auditoria.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Checkpointing versus idempotência?
 2. Como escolher uma chave estável?
 3. Por que usar UNIQUE?
@@ -230,7 +231,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** `services/mcp-erp` com ERP sintético, cliente no ChatAI, discovery, scopes, timeout, auditoria e contratos versionados; verificar especificação vigente.
 **Base:** https://modelcontextprotocol.io/
 **Aceite:** discovery, contrato, acesso negado, tool inválida, timeout, isolamento e payload não confiável.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. O que MCP padroniza?
 2. Host versus client versus server?
 3. Tools versus resources e prompts?
@@ -247,7 +248,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** threat model, identidade do agente, autorização determinística por ferramenta e tenant, validação, redaction, egress allowlist e auditoria. Testar somente ambiente próprio.
 **Base:** https://genai.owasp.org/ · https://owasp.org/ · https://www.nist.gov/itl/ai-risk-management-framework
 **Aceite:** suite adversarial de injeção, acesso cruzado, PII, URL maliciosa, escalada e ação financeira não autorizada; nenhum bypass crítico nos casos testados.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. AuthN versus AuthZ?
 2. RBAC versus ABAC?
 3. O que é least privilege?
@@ -264,7 +265,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** dataset versionado, critérios objetivos, juiz calibrado contra humanos, avaliação de trajetória, CI com regressões e adapter LangSmith/local; chegar a 100+ casos até capstone.
 **Base:** https://docs.langchain.com/ · https://platform.openai.com/docs/
 **Aceite:** limiares justificados, comparação de versões, custos, falsos positivos/negativos; testes críticos determinísticos.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Offline versus online evals?
 2. O que é golden dataset?
 3. Quando evaluator determinístico?
@@ -281,7 +282,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** instrumentar API/grafo/retrieval/LLM/tools; dashboards de custo/latência/qualidade, runbooks, alertas e incidente sintético com postmortem.
 **Base:** https://opentelemetry.io/docs/ · https://docs.langchain.com/ · https://sre.google/books/
 **Aceite:** trace ponta a ponta, gargalo injetado, alarme, rollback, regressão e proteção de segredos.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Logs versus metrics versus traces?
 2. Span versus trace?
 3. Por que correlation ID?
@@ -298,7 +299,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** worker para tarefas longas, fila selecionada por ADR, Redis e estado durável; caminho direto para interação; quotas, retries e DLQ.
 **Base:** https://kafka.apache.org/documentation/ · https://www.rabbitmq.com/docs · https://redis.io/docs/
 **Aceite:** mensagem duplicada, crash, poison message, saturação, perda de conexão e leitura stale.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Kafka versus RabbitMQ?
 2. AsyncIO versus trabalho CPU-bound?
 3. O que é backpressure?
@@ -315,7 +316,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** workloads de 4.000 sessões simuladas com k6/Locust, perfil de tráfego e fake LLM explícitos; medir provedores reais separadamente com orçamento aprovado; dimensionar gargalos e custos.
 **Base:** https://grafana.com/docs/k6/latest/ · https://docs.locust.io/ · https://kubernetes.io/docs/
 **Aceite:** registrar hardware, workload, sessões, RPS, p95, erros, throughput, saturação e soak; distinguir simulação de produção. Não assumir sucesso antes dos testes.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Sessão simultânea versus requisição simultânea?
 2. Como estimar RPS a partir do comportamento do usuário?
 3. Como calcular TPM?
@@ -332,7 +333,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** roteamento por complexidade, cache com tenant e validade, fallback seguro, dashboards e limite de orçamento; comparar qualidade/latência/custo.
 **Base:** https://platform.openai.com/docs/ · https://www.finops.org/framework/ · https://redis.io/docs/
 **Aceite:** hit/miss, dado stale, isolamento, fallback, orçamento e comparação de qualidade.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Quando usar modelo menor?
 2. Prompt cache versus semantic cache?
 3. Como invalidar cache?
@@ -349,7 +350,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** especialistas estoque, políticas e pedidos, supervisor e handoff tipado; comparar com agente único; labs Deep Agents/A2A se houver justificativa e compatibilidade.
 **Base:** https://docs.langchain.com/ · https://a2a-protocol.org/ · https://modelcontextprotocol.io/
 **Aceite:** falha de especialista, delegação, loop, disputa de estado, isolamento e comparação com agente único.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Quando multi-agent vale a pena?
 2. Supervisor versus swarm?
 3. O que é handoff?
@@ -366,7 +367,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** `services/voice` com adaptadores e simulador, runtime compartilhado, interrupção da reprodução e geração, estado coerente, reconciliação de ações iniciadas e handoff.
 **Base:** https://docs.livekit.io/ · https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API · https://platform.openai.com/docs/
 **Aceite:** áudio sintético/consentido, silêncio, interrupção, desconexão, atraso, tool call e métricas WER/latência.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. STT versus TTS?
 2. O que VAD detecta?
 3. VAD versus turn detection?
@@ -383,7 +384,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** adapters simulados para chat, e-mail e voz; extração multimodal de documentos/imagens sintéticos; normalização de eventos e identidade, sem misturar conversas.
 **Base:** https://platform.openai.com/docs/ · https://docs.langchain.com/ · https://fastapi.tiangolo.com/
 **Aceite:** evento duplicado, webhook inválido, arquivo malformado, canal desconectado, extração sem fonte e isolamento.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. O que é multimodalidade?
 2. OCR versus vision?
 3. Como validar extração?
@@ -400,7 +401,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** `apps/web` com chat, citações, timeline, aprovação e métricas; mobile opcional na mesma API; segurança no backend.
 **Base:** https://react.dev/ · https://developer.mozilla.org/ · https://fastapi.tiangolo.com/
 **Aceite:** E2E login, chat, streaming, aprovação, erro, reconexão e acessibilidade; autorização no servidor.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. SSE versus WebSocket?
 2. Por que mostrar fontes?
 3. Como tratar loading?
@@ -417,7 +418,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** ambientes local/staging, IaC de referência, CI com testes/evals/scans/migrations; runbook backup/restore. Deploy pago somente autorizado.
 **Base:** https://docs.docker.com/ · https://kubernetes.io/docs/ · https://docs.github.com/actions · https://developer.hashicorp.com/terraform/docs
 **Aceite:** pipeline, rollback, restore, secret scan, health checks, smoke e gates.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. MLOps versus LLMOps?
 2. O que é IaC?
 3. Canary versus blue-green?
@@ -434,7 +435,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** lab isolado com modelo aberto pequeno e dados sintéticos/licenciados; comparar prompting, RAG e ajuste; não contratar GPU sem autorização.
 **Base:** https://huggingface.co/docs/peft/ · https://docs.vllm.ai/ · https://pytorch.org/tutorials/
 **Aceite:** split, baseline, qualidade/custo, licença, memória e leakage.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. RAG versus fine-tuning?
 2. O que é SFT?
 3. Como LoRA funciona?
@@ -451,7 +452,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** playbook de agentes de desenvolvimento com escopos, specs, branches, tarefas pequenas e revisão independente. Não confundir com agentes do produto; bloquear merge inseguro.
 **Base:** https://docs.github.com/actions · https://developers.openai.com/codex/ · https://docs.langchain.com/
 **Aceite:** tarefa piloto com spec, PR, testes, revisão, rejeição de mudança insegura e autoria documentada.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Spec-driven versus prompt avulso?
 2. O que vai em AGENTS.md?
 3. O que é skill?
@@ -468,7 +469,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** simular cliente industrial/financeiro fictício, processo, riscos, integração, permissões, métricas, piloto e handoff; documentação de implantação.
 **Base:** https://www.nist.gov/itl/ai-risk-management-framework · https://www.gov.br/anpd/pt-br · https://sre.google/books/
 **Aceite:** cenários de aceite, revisão de acesso, exclusão, auditoria, incidente tabletop e demo fictícia.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Como conduzir discovery?
 2. O que é RACI?
 3. SLA versus SLO?
@@ -485,7 +486,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** dashboard antes/depois com dados sintéticos rotulados; medir tempo, qualidade, tokens, infra, ferramentas e revisão humana; separar produtividade de economia realizada.
 **Base:** https://www.finops.org/framework/ · https://sre.google/books/
 **Aceite:** fórmulas, sensibilidade, custos completos, qualidade mínima, dados ausentes e separação simulação/realidade.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. O que é baseline?
 2. Como calcular ROI?
 3. ROI versus payback?
@@ -502,7 +503,7 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 **Implementação:** demonstrar consulta, proposta de compra fictícia, validação, aprovação, execução sandbox, auditoria e recuperação; chat/voz, dashboard, handoff; adapters opcionais para outros projetos sem modificar repositórios externos.
 **Base:** revisar referências e ADRs P00–P26.
 **Aceite:** E2E, 100+ evals versionadas, red team, tentativa documentada de carga de 4.000 sessões simuladas com perfil explícito, incident drill, rollback, demo e relatório honesto de limitações. Não declarar capacidade se o teste falhar.
-**Prova:**
+**Banco de questões para adaptar à entrega nova**
 1. Desenhe arquitetura ponta a ponta.
 2. Onde context engineering entra?
 3. Como escolher workflow versus agente?
@@ -516,4 +517,4 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 
 ## Prompt inicial para Codex
 
-Leia este roadmap, `docs/estudos/PROGRESS.md` e os documentos da fase. Confira o que mudou desde o último registro. Retome a primeira pendência da fase de estudo em aberto, preservando o ponto de desenvolvimento registrado. Reutilize implementações válidas e trabalhe apenas nas lacunas. Siga as regras de cada fase acima, incluindo BASE.md antes do código, branch separada, testes reais, evidências e avaliação pessoal. Ao encerrar a sessão, registre o que mudou, o que falta e a próxima ação em PROGRESS.md. Não avance sem aprovação pessoal, não altere master sem revisão e não use dados corporativos, sistemas financeiros reais ou recursos pagos sem autorização.
+Leia este roadmap, `docs/estudos/PROGRESS.md` e os documentos da fase. Confira o que mudou desde o último registro. Retome a primeira pendência da fase de estudo em aberto, preservando o ponto de desenvolvimento registrado. Reutilize implementações válidas e trabalhe apenas nas lacunas. Siga as regras de cada fase acima, incluindo BASE.md antes do código, branch separada, testes reais, evidências e avaliação apenas das novas funcionalidades. Ao encerrar a sessão, registre o que mudou, o que falta e a próxima ação em PROGRESS.md. Quando houver avaliação, aguarde a aprovação pessoal. Preserve a master até a revisão e use somente dados sintéticos e recursos autorizados.

@@ -1,22 +1,20 @@
 # Progresso do ChatAI
 
-Atualizado em 10/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · Código analisado em `master` no commit `a2135d5`.
+Atualizado em 13/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · Código analisado em `master` no commit `a2135d5`.
 
 ## Próxima sessão
 
-**P00 em avaliação pessoal.** Parte técnica validada na branch local `codex/p00-baseline`, implementação `ecaecbb`. Nota pendente. A falha de estoque foi resolvida no laboratório isolado. As duas execuções finais passaram nos 20 testes. O banco de desenvolvimento não foi usado na suíte.
+**P00 encerrada sem prova retroativa e sem nota.** Em 13/12/2026, João definiu que as perguntas devem tratar somente das funcionalidades novas. A implementação `ecaecbb` e a documentação `b6ed785` estão na branch `codex/p00-baseline`. Os 20 testes passaram em dois ambientes. Consulte os [conceitos](P00/BASE.md), o [laboratório](P00/IMPLEMENTACAO.md) e os [resultados](P00/EVIDENCIAS.md).
 
-1. Revisar [conceitos](P00/BASE.md), [laboratório](P00/IMPLEMENTACAO.md), [decisão arquitetural](P00/ADR-001.md) e [resultados](P00/EVIDENCIAS.md).
-2. Receber as dez respostas de João, corrigir cada uma com 0, 0,5 ou 1 e registrar a nota. Exigir pelo menos 8/10 e correção dos conceitos críticos. Se necessário, revisar e reaplicar avaliação equivalente.
-3. Só após aprovação, seguir para P01. Preservar o [ponto de retomada do agente em P09](#retomada-da-p09).
+**Próximo estudo — P01.** Começar pelo laboratório de classificação de intenções. Explicar cada novidade e demonstrá-la antes de avaliar. As consultas existentes de estoque e pedidos podem fornecer exemplos. As perguntas devem se concentrar no classificador e nos experimentos novos.
 
-**Avaliações.** Nenhuma nota, aprovação pessoal ou conclusão formal está documentada para P00–P27. Uma implementação parcial pode servir de exemplo e de base para os testes da fase. Registrar nota, pendências críticas e commit ou PR ao concluir cada etapa.
+**Nas fases parcialmente implementadas**, avaliar apenas a parte adicionada. Por exemplo, na [P09](#retomada-da-p09), o protótipo de aprovação já existe. As perguntas poderão abordar como a nova integração retoma a execução após uma decisão.
 
 ## Inventário por fase
 
 | Fase | O que encontramos | O que falta |
 |---|---|---|
-| P00 | FastAPI, serviços, repositórios, modelos, quatro migrations Alembic, Compose e pytest. API de empresas, clientes, produtos e pedidos. | Instalação, dados sintéticos, migrations e contratos exercitados. Falta a avaliação pessoal. |
+| P00 | FastAPI, serviços, repositórios, modelos, quatro migrations Alembic, Compose e pytest. API de empresas, clientes, produtos e pedidos. | Instalação, dados sintéticos, migrations e contratos exercitados. Prova retroativa dispensada. |
 | P01 | Sem laboratório identificado. | Estudar fundamentos e comparar modelos de classificação e similaridade. |
 | P02 | Cliente OpenAI e chamadas do modelo no grafo. | Gateway, modelo simulado determinístico, prompts versionados, respostas tipadas e streaming. |
 | P03 | Consultas `get_product_stock` e `get_customer_orders` com entradas tipadas. | Registro de ferramentas, autorização por ação, testes negativos e ERP simulado. |

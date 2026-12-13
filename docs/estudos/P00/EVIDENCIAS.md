@@ -47,4 +47,4 @@ print(hashlib.sha256(schema).hexdigest())
 | Assistente | HTTP 200, identificadores de conversa e execução, resposta `100 unidades`, execução concluída e checkpoint persistido |
 | Entrada inválida | Mensagem vazia gera 422. Conversa inexistente gera 404 |
 
-A igualdade do esquema cobre a descrição pública. Os testes cobrem os exemplos acima, sem validar todas as operações, autenticação, provedor real, recuperação após reinício, downgrade em banco populado ou desempenho. O assistente usa modelo simulado. A avaliação pessoal está pendente.
+A igualdade do esquema cobre a descrição pública. Os testes cobrem os exemplos acima, sem validar todas as operações, autenticação, provedor real, recuperação após reinício, downgrade em banco populado ou desempenho. O assistente usa modelo simulado. Em 13/12/2026, a prova retroativa foi dispensada, sem atribuição de nota.

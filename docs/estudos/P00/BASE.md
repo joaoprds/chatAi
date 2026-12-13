@@ -42,7 +42,7 @@ Pré-requisitos do exercício em Windows x64 são Python 3.12, Git, Docker com c
 
 O modelo de ameaças identifica ativos, fronteiras de confiança e falhas plausíveis. Proteger dados entre empresas, chaves e o banco de desenvolvimento. Usar dados fictícios, restringir a porta ao computador local, evitar chamadas pagas e testar consultas cruzadas. Filtrar por empresa não comprova que o usuário tem direito de escolher aquele identificador.
 
-Para aceitar a parte técnica, instalar em ambiente limpo, aplicar as quatro migrations em banco vazio, verificar saúde, estoque, pedidos e assistente, comparar contratos e registrar falhas anteriores. Distinguir o que foi simulado. A conclusão pessoal depende da prova do [roteiro](../../ROADMAP-AGENTIC-AI.md).
+Para aceitar a parte técnica, instalar em ambiente limpo, aplicar as quatro migrations em banco vazio, verificar saúde, estoque, pedidos e assistente, comparar contratos e registrar falhas anteriores. Distinguir o que foi simulado. As perguntas desta fase ficam disponíveis para [revisão opcional](../../ROADMAP-AGENTIC-AI.md).
 
 ## Leituras oficiais consultadas em 10/12/2026
 
