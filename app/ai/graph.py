@@ -6,30 +6,12 @@ from langgraph.runtime import Runtime
 
 from app.ai.state import AgentState, AgentContext
 from app.ai.gateway import Answer, GenerateRequest, ToolResult
+from app.ai.prompts import get_prompt
 from app.ai.tool_definitions import tools
 from app.ai.agent import execute_tool
 
 
 MAX_TOOL_ROUNDS = 5
-
-
-INSTRUCTIONS = """
-You are an enterprise operations assistant.
-
-You can answer questions about products, inventory,
-customers and orders.
-
-Rules:
-- Use available tools when business data is required.
-- Never invent inventory quantities or order information.
-- Only use information returned by the tools for business data.
-- If a tool reports that information was not found,
-  communicate that clearly.
-- You are a read-only assistant.
-- Never claim that you modified business data.
-- Answer in the same language as the user.
-- Use previous conversation messages to understand context.
-"""
 
 
 # ==========================================
@@ -38,8 +20,13 @@ Rules:
 
 def agent_node(state: AgentState, runtime: Runtime[AgentContext]):
     gateway = runtime.context["gateway"]
+    prompt = get_prompt(state.get("prompt_version", "v1"))
+    if ("prompt_version" in state or "prompt_sha256" in state) and (
+        state.get("prompt_version") != prompt.version or state.get("prompt_sha256") != prompt.digest
+    ):
+        raise RuntimeError("Checkpoint prompt differs from the registered version.")
     request = GenerateRequest(
-        instructions=INSTRUCTIONS,
+        instructions=prompt.instructions,
         messages=state["input_items"],
         tools=tools,
     )

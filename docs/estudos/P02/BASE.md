@@ -30,3 +30,38 @@ Aceite desta aula: resposta direta, rodadas com ferramentas, simulação repetí
 - [Python 3.12, Protocol](https://docs.python.org/3.12/library/typing.html#typing.Protocol) e [Pydantic, modelos](https://docs.pydantic.dev/latest/concepts/models/). Versão instalada do Pydantic 2.14.2.
 - [OpenAI, chamadas de funções](https://developers.openai.com/api/docs/guides/function-calling/) e [biblioteca Python, erros e timeouts](https://github.com/openai/openai-python#handling-errors). SDK instalado 3.51.0.
 - [LangGraph, API de grafos e contexto](https://docs.langchain.com/oss/python/langgraph/graph-api). Versão instalada 1.2.22.
+
+## Aula 2 · Engenharia e versionamento de prompts
+
+O objetivo é saber quais instruções orientaram cada execução e poder restaurar uma versão anterior sem editar o grafo. Pré-requisitos da aula são o gateway, Python 3.12 e o ambiente de testes da P00. Os exemplos usam dados sintéticos.
+
+### Transforme um pedido vago em uma hipótese
+
+Imagine uma conversa nova em que o usuário pergunta “Tem em estoque?”. A ferramenta de estoque exige o SKU, o código do produto. A primeira versão orienta o assistente a consultar as ferramentas para obter dados de negócio. A hipótese da segunda versão é que uma instrução explícita e exemplos reduzam as consultas com códigos inventados, sem criar perguntas desnecessárias quando o código já foi informado.
+
+| Situação | Comportamento que queremos avaliar na v2 |
+|---|---|
+| “Tem em estoque?” sem contexto | Perguntar pelo SKU antes de consultar |
+| “Qual o saldo de CX-83?” | Solicitar a ferramenta com o SKU fornecido |
+| “E o preço?” após menção inequívoca de CX-83 | Reaproveitar o SKU disponível no histórico |
+| “E o preço?” após dois produtos | Esclarecer qual deles o usuário quer |
+| “Liste meus pedidos” sem cliente identificado | Pedir o identificador do cliente |
+| Informação ausente ou falha de consulta | Explicitar a limitação sem inventar um saldo zero |
+
+### Separe as partes da entrada
+
+**Instruções da aplicação** descrevem tarefa, limites e critérios de decisão. O adaptador OpenAI as envia em `instructions`. **Mensagens** trazem o pedido do usuário e o histórico. **Ferramentas** declaram operações e parâmetros. A entrada completa é maior que o texto versionado. A mesma versão pode produzir resultados diferentes com outro histórico, modelo ou retorno de ferramenta.
+
+Um **template** é uma estrutura reutilizável. Aqui as instruções são estáticas, e o gateway recebe mensagens e ferramentas em campos separados. Não há necessidade de interpolar dados do usuário nas instruções. A **janela de contexto** é o orçamento de tokens que o modelo comporta. Instruções, exemplos, ferramentas, histórico e espaço para resposta disputam esse orçamento. O limite atual de 20 mensagens não mede tokens.
+
+**Zero-shot** descreve a tarefa sem demonstrá-la. **Few-shot** mostra exemplos curtos de entrada e comportamento desejado. Um bom par de exemplos muda uma condição de cada vez, como a presença do SKU. Os exemplos são orientações para a inferência. Os pesos do modelo permanecem iguais.
+
+### O que versionar e como validar
+
+Guardar cada versão em um arquivo próprio, manter a v1 como padrão e ativar a v2 por configuração do servidor. Fixar a escolha por execução, incluindo as rodadas após ferramentas. Um hash SHA-256 identifica o conteúdo efetivo. O Git registra a revisão completa do código. Versão inválida ou texto alterado sem atualização do registro deve falhar explicitamente.
+
+**Riscos.** Um exemplo pode induzir o modelo a copiar o SKU ilustrativo. Mensagens e resultados de ferramentas podem conter instruções enganosas. O backend continua responsável pelas permissões, pela validação de argumentos e pelo isolamento entre empresas. O prompt sozinho não oferece essas garantias.
+
+**Aceite desta entrega.** Preservar a v1, selecionar e reverter versões, rejeitar versões desconhecidas, conferir a identidade no checkpoint, manter instruções e mensagens separadas e preservar a API. Testes offline verificam a montagem do pedido. Para medir a hipótese de qualidade, comparar as duas versões com o mesmo modelo e os mesmos casos inéditos, repetindo as execuções e contando consultas indevidas, pedidos de esclarecimento desnecessários e identificadores inventados. O simulador não mede essas taxas.
+
+Fontes consultadas em 13/12/2026 para a aula 2: [OpenAI, engenharia de prompts](https://developers.openai.com/api/docs/guides/prompt-engineering), [OpenAI, prompts e versões](https://developers.openai.com/api/docs/guides/prompting), [LangGraph, persistência](https://docs.langchain.com/oss/python/langgraph/persistence) e [Pydantic Settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/). Versões locais do SDK OpenAI 3.51.0, LangGraph 1.2.22 e pydantic-settings 2.16.2. O registro será local ao ChatAI.

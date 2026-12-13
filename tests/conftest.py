@@ -16,6 +16,7 @@ os.environ.update(
     DATABASE_URL="postgresql+psycopg://invalid@127.0.0.1:1/unused",
     OPENAI_API_KEY="synthetic-test-key",
     OPENAI_MODEL="synthetic-model",
+    ASSISTANT_PROMPT_VERSION="v1",
     LANGSMITH_TRACING="false",
     LANGCHAIN_TRACING_V2="false",
 )

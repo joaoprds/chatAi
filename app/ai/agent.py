@@ -10,6 +10,8 @@ from sqlalchemy.orm import Session
 from app.ai.checkpoint import get_checkpointer
 from app.ai.client import get_gateway
 from app.ai.gateway import LLMGateway
+from app.ai.prompts import get_prompt
+from app.core.config import settings
 
 from app.ai.schemas import (
     GetProductStockInput,
@@ -101,6 +103,8 @@ def run_agent(
 
     from app.ai.graph import build_agent_graph
 
+    # Resolve before writing to the database, and keep this revision for every round.
+    prompt = get_prompt(settings.assistant_prompt_version)
     execution_service = AgentExecutionService(db)
 
     # 1. Retrieve or create conversation
@@ -189,6 +193,8 @@ def run_agent(
 
     initial_state = {
         "company_id": company_id,
+        "prompt_version": prompt.version,
+        "prompt_sha256": prompt.digest,
         "input_items": input_items,
         "pending_calls": [],
         "answer": "",

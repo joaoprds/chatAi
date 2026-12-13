@@ -1,6 +1,8 @@
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.ai.prompts import PromptVersion
+
 
 class Settings(BaseSettings):
     app_name: str = "Enterprise AI Operations Platform"
@@ -9,6 +11,7 @@ class Settings(BaseSettings):
     openai_api_key: str
     openai_model: str = "gpt-6-astra"
     openai_timeout_seconds: float = Field(default=60.0, gt=0, allow_inf_nan=False)
+    assistant_prompt_version: PromptVersion = "v1"
 
     model_config = SettingsConfigDict(
         env_file=".env",
