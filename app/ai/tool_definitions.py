@@ -1,6 +1,5 @@
 tools = [
     {
-        "type": "function",
         "name": "get_product_stock",
         "description": (
             "Consult the inventory quantity and price of a product "
@@ -18,10 +17,8 @@ tools = [
             "required": ["sku"],
             "additionalProperties": False
         },
-        "strict": True
     },
     {
-        "type": "function",
         "name": "get_customer_orders",
         "description": (
             "Retrieve recent orders belonging to a customer. "
@@ -42,6 +39,5 @@ tools = [
             "required": ["customer_id", "limit"],
             "additionalProperties": False
         },
-        "strict": True
     }
 ]

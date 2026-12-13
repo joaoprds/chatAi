@@ -5,10 +5,9 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.runtime import Runtime
 
 from app.ai.state import AgentState, AgentContext
-from app.ai.client import client
+from app.ai.gateway import Answer, GenerateRequest, ToolResult
 from app.ai.tool_definitions import tools
 from app.ai.agent import execute_tool
-from app.core.config import settings
 
 
 MAX_TOOL_ROUNDS = 5
@@ -37,49 +36,20 @@ Rules:
 # NODE 1: LLM
 # ==========================================
 
-def agent_node(state: AgentState):
-
-    response = client.responses.create(
-        model=settings.openai_model,
+def agent_node(state: AgentState, runtime: Runtime[AgentContext]):
+    gateway = runtime.context["gateway"]
+    request = GenerateRequest(
         instructions=INSTRUCTIONS,
-        input=state["input_items"],
+        messages=state["input_items"],
         tools=tools,
     )
-
-    function_calls = [
-        item
-        for item in response.output
-        if item.type == "function_call"
-    ]
-
-    if not function_calls:
-
-        return {
-            "answer": response.output_text,
-            "pending_calls": [],
-        }
-
-    response_items = [
-        item.model_dump(
-            mode="json",
-            exclude_none=True,
-        )
-        for item in response.output
-    ]
-
-    pending_calls = [
-        item.model_dump(
-            mode="json",
-            exclude_none=True,
-        )
-        for item in function_calls
-    ]
+    reply = gateway.generate(request)
+    if isinstance(reply, Answer):
+        return {"answer": reply.text, "pending_calls": []}
 
     return {
-        "input_items": (
-            state["input_items"] + response_items
-        ),
-        "pending_calls": pending_calls,
+        "input_items": [*state["input_items"], reply.model_dump(mode="json")],
+        "pending_calls": [call.model_dump() for call in reply.calls],
     }
 
 
@@ -110,15 +80,11 @@ def tools_node(
             arguments=tool_call["arguments"],
         )
 
-        results.append({
-            "type": "function_call_output",
-            "call_id": tool_call["call_id"],
-            "output": json.dumps(
-                result,
-                ensure_ascii=False,
-                default=str,
-            ),
-        })
+        tool_result = ToolResult(
+            call_id=tool_call["call_id"],
+            output=json.dumps(result, ensure_ascii=False, default=str),
+        )
+        results.append(tool_result.model_dump())
 
     return {
         "input_items": (

@@ -1,5 +1,8 @@
 from typing import TypedDict
+
 from sqlalchemy.orm import Session
+
+from app.ai.gateway import LLMGateway
 
 
 class AgentState(TypedDict):
@@ -12,3 +15,4 @@ class AgentState(TypedDict):
 
 class AgentContext(TypedDict):
     db: Session
+    gateway: LLMGateway

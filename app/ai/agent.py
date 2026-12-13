@@ -8,6 +8,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.ai.checkpoint import get_checkpointer
+from app.ai.client import get_gateway
+from app.ai.gateway import LLMGateway
 
 from app.ai.schemas import (
     GetProductStockInput,
@@ -93,6 +95,8 @@ def run_agent(
     company_id: int,
     user_message: str,
     conversation_id: int | None = None,
+    *,
+    gateway: LLMGateway | None = None,
 ) -> dict:
 
     from app.ai.graph import build_agent_graph
@@ -213,7 +217,10 @@ def run_agent(
 
             result = agent_graph.invoke(
                 initial_state, # pyright: ignore[reportArgumentType]
-                context={"db": db},
+                context={
+                    "db": db,
+                    "gateway": gateway if gateway is not None else get_gateway(),
+                },
                 config=graph_config, # pyright: ignore[reportArgumentType]
             )
 
