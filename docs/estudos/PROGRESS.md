@@ -4,13 +4,11 @@ Atualizado em 13/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · 
 
 ## Próxima sessão
 
-**P00 encerrada sem prova retroativa e sem nota.** Em 13/12/2026, João definiu que as perguntas devem tratar somente das funcionalidades novas. A implementação `ecaecbb` e a documentação `b6ed785` estão na branch `codex/p00-baseline`. Os 20 testes passaram em dois ambientes. Consulte os [conceitos](P00/BASE.md), o [laboratório](P00/IMPLEMENTACAO.md) e os [resultados](P00/EVIDENCIAS.md).
+**P04 — começar do zero.** Primeira fase sem uma implementação funcional identificada em 13/12/2026. A imagem Docker com pgvector e o laboratório de classificação de intenções não oferecem ingestão nem recuperação de documentos. Começar por uma política fictícia e preservar empresa, fonte, página e hash de cada documento.
 
-**P02 em andamento — aula 2, prompts versionados.** Na branch local `codex/p02-llm-gateway`, o gateway de `11ee9c2` agora recebe instruções versionadas por execução em `a5480dc`. A v1 preserva o padrão. A v2 é experimental. Os 47 testes passaram. [Conceitos](P02/BASE.md) · [Laboratório](P02/IMPLEMENTACAO.md) · [Evidências](P02/EVIDENCIAS.md) · [Decisão sobre versões](P02/ADR-002.md).
+**P02 e P03 parciais.** O gateway e o versionamento foram criados em `11ee9c2` e `a5480dc`. A integração direta com o modelo e as ferramentas de consulta já existiam em `a2135d5`. As pendências dessas fases ficam no inventário. Sem prova retroativa, nota ou conclusão presumida.
 
-**Próxima entrega.** Saídas estruturadas de negócio com JSON Schema e Pydantic. Preservar o contrato público e testar saídas inválidas. Avaliar as novidades ao final da fase. A comparação de qualidade da v2 ainda exige um modelo real e casos inéditos. Sem nota nesta etapa.
-
-**Nas fases parcialmente implementadas**, avaliar apenas a parte adicionada. Por exemplo, na [P09](#retomada-da-p09), o protótipo de aprovação já existe. As perguntas poderão abordar como a nova integração retoma a execução após uma decisão.
+**Rotina autorizada.** Ensinar apenas a nova entrega. Após revisar e testar, fazer commit, push e merge em `master` e conferir o remoto. Usar a avaliação pessoal apenas para conteúdos novos ao final da fase.
 
 ## Inventário por fase
 

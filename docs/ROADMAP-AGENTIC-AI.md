@@ -4,11 +4,9 @@
 
 ## Onde retomar
 
-**10/12/2026 · Código de referência em `master`, commit `a2135d5`.** Consulte o [registro de progresso](estudos/PROGRESS.md) a cada sessão. Ele reúne as entregas, as lacunas por fase, os testes e o próximo passo. Atualize esse registro conforme o projeto avançar.
+**P04 — Document AI, Data Engineering e RAG.** Em 13/12/2026, João escolheu começar pela primeira fase sem implementação. A primeira entrega é a ingestão de documentos sintéticos com origem, empresa e página identificadas. Consulte o [progresso](estudos/PROGRESS.md) a cada sessão. A P02 e a P03 continuam parciais, com pendências registradas para outra etapa.
 
-**Desenvolvimento — P09, aprovação humana.** Já temos API, ferramentas de estoque e pedidos, histórico, grafo, checkpoints configurados e controle de execuções. O [protótipo de aprovação](../app/ai/hitl/graph.py) pausa, recebe a decisão e simula o resultado. O [agente principal](../app/ai/agent.py) ainda trata a interrupção como erro. Na P09, conectar esses fluxos e retomar a mesma execução com segurança.
-
-**P02 em andamento.** A [aula 2](estudos/P02/BASE.md) e o [laboratório](estudos/P02/IMPLEMENTACAO.md) mostram como selecionar e reverter prompts por execução. A v1 continua padrão e a v2 é experimental. [47 testes passaram](estudos/P02/EVIDENCIAS.md). A próxima entrega aborda saídas estruturadas de negócio.
+**Fluxo de trabalho.** Explicar e demonstrar somente a funcionalidade nova durante a implementação. Evitar revisões e questionários retroativos. João autorizou o commit, push e merge automáticos das entregas do ChatAI em `master`. Após revisar as alterações e validar a suíte, publicar a branch, integrar sem sobrescrever alterações remotas e confirmar o resultado no GitHub. A integração técnica não concede nota nem encerra uma fase parcial.
 
 ### Estado e regras de execução
 
@@ -19,7 +17,7 @@ Objetivo: evoluir ChatAI de chatbot para plataforma de agentes empresariais conf
 Em toda sessão, explicar o trabalho ao João **na conversa, em português**, além de registrar o estudo nos arquivos da fase. Seguir a ordem, os critérios de aceite e as avaliações deste roteiro.
 
 1. **Antes de alterar o código**, indicar a fase, o problema e o comportamento atual. Apresentar os conceitos, definir as siglas e mostrar um exemplo do ChatAI. Explicar a decisão proposta, suas alternativas e limitações.
-2. **Durante a implementação**, dividir a mudança em passos pequenos. Mostrar os trechos relevantes com links para os arquivos, comparar o antes e o depois e acompanhar um exemplo desde a entrada até o resultado. Explicar também o código existente que será reutilizado.
+2. **Durante a implementação**, dividir a mudança em passos pequenos. Mostrar os trechos relevantes com links para os arquivos, comparar o antes e o depois e acompanhar um exemplo desde a entrada até o resultado. Mencionar o código existente apenas no ponto em que a novidade se conecta a ele.
 3. **Ao testar**, mostrar o comando, o comportamento esperado e o resultado observado. Explicar o que cada teste demonstra, quais falhas ainda são possíveis e como reproduzir o exercício.
 4. **Ao encerrar**, resumir o aprendizado, as dúvidas ou lacunas e o próximo passo. Ao final da fase, avaliar apenas as funcionalidades novas implementadas com João, sem antecipar o gabarito.
 
@@ -517,4 +515,4 @@ P00 primeiro. P01–P08 consolidam fundamentos e runtime. P09–P17 são o núcl
 
 ## Prompt inicial para Codex
 
-Leia este roadmap, `docs/estudos/PROGRESS.md` e os documentos da fase. Confira o que mudou desde o último registro. Retome a primeira pendência da fase de estudo em aberto, preservando o ponto de desenvolvimento registrado. Reutilize implementações válidas e trabalhe apenas nas lacunas. Siga as regras de cada fase acima, incluindo BASE.md antes do código, branch separada, testes reais, evidências e avaliação apenas das novas funcionalidades. Ao encerrar a sessão, registre o que mudou, o que falta e a próxima ação em PROGRESS.md. Quando houver avaliação, aguarde a aprovação pessoal. Preserve a master até a revisão e use somente dados sintéticos e recursos autorizados.
+Leia este roadmap, `docs/estudos/PROGRESS.md` e os documentos da fase. Confira o que mudou desde o último registro. Retome a entrega indicada em PROGRESS.md. Preserve pendências anteriores sem reabrir aulas já dadas. Reutilize implementações válidas e trabalhe apenas nas lacunas. Siga as regras de cada fase acima, incluindo BASE.md antes do código, branch separada, testes reais, evidências e avaliação apenas das novas funcionalidades. Ao encerrar a sessão, registre o que mudou, o que falta e a próxima ação em PROGRESS.md. Quando houver avaliação, aguarde a aprovação pessoal. Siga o fluxo de integração autorizado acima e use somente dados sintéticos e recursos autorizados.
