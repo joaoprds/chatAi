@@ -6,9 +6,9 @@
 
 **10/12/2026 · Código de referência em `master`, commit `a2135d5`.** Consulte o [registro de progresso](estudos/PROGRESS.md) a cada sessão. Ele reúne as entregas, as lacunas por fase, os testes e o próximo passo. Atualize esse registro conforme o projeto avançar.
 
-**Desenvolvimento — P09, aprovação humana.** Já temos API, ferramentas de estoque e pedidos, histórico, grafo, checkpoints configurados e controle de execuções. O [protótipo de aprovação](../app/ai/hitl/graph.py) pausa, recebe a decisão e simula o resultado. O [agente principal](../app/ai/agent.py) ainda trata a interrupção como erro. A próxima entrega funcional é conectar esses fluxos e retomar a mesma execução com segurança.
+**Desenvolvimento — P09, aprovação humana.** Já temos API, ferramentas de estoque e pedidos, histórico, grafo, checkpoints configurados e controle de execuções. O [protótipo de aprovação](../app/ai/hitl/graph.py) pausa, recebe a decisão e simula o resultado. O [agente principal](../app/ai/agent.py) ainda trata a interrupção como erro. Na P09, conectar esses fluxos e retomar a mesma execução com segurança.
 
-**P01 em estudo.** A P00 foi encerrada sem prova retroativa. Retomar a [aula sobre intenções](estudos/P01/BASE.md) e o [laboratório](estudos/P01/IMPLEMENTACAO.md) pelo caso da negação. Comparar as previsões e interpretar a [matriz de confusão](estudos/P01/EVIDENCIAS.md) antes da avaliação.
+**P02 em andamento.** A [primeira aula](estudos/P02/BASE.md) introduz o gateway. O [laboratório](estudos/P02/IMPLEMENTACAO.md) mostra o contrato, o adaptador e o simulador. [38 testes aprovados](estudos/P02/EVIDENCIAS.md). Próxima entrega da fase: versionamento das instruções do agente.
 
 ### Estado e regras de execução
 
