@@ -6,9 +6,9 @@ Atualizado em 13/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · 
 
 **P00 encerrada sem prova retroativa e sem nota.** Em 13/12/2026, João definiu que as perguntas devem tratar somente das funcionalidades novas. A implementação `ecaecbb` e a documentação `b6ed785` estão na branch `codex/p00-baseline`. Os 20 testes passaram em dois ambientes. Consulte os [conceitos](P00/BASE.md), o [laboratório](P00/IMPLEMENTACAO.md) e os [resultados](P00/EVIDENCIAS.md).
 
-**P02 em andamento — LLM Gateway.** João solicitou seguir diretamente para esta entrega. Implementação `11ee9c2` na branch local `codex/p02-llm-gateway`. O gateway síncrono, o adaptador OpenAI e o simulador por execução passaram na suíte de 38 testes. [Conceitos](P02/BASE.md) · [Implementação](P02/IMPLEMENTACAO.md) · [Evidências](P02/EVIDENCIAS.md) · [Decisão](P02/ADR-001.md).
+**P02 em andamento — aula 2, prompts versionados.** Na branch local `codex/p02-llm-gateway`, o gateway de `11ee9c2` agora recebe instruções versionadas por execução em `a5480dc`. A v1 preserva o padrão. A v2 é experimental. Os 47 testes passaram. [Conceitos](P02/BASE.md) · [Laboratório](P02/IMPLEMENTACAO.md) · [Evidências](P02/EVIDENCIAS.md) · [Decisão sobre versões](P02/ADR-002.md).
 
-**Próxima entrega.** Versionar as instruções do agente hoje declaradas em `app/ai/graph.py`, preservar o texto atual como primeira versão e testar a seleção. Avaliar apenas as novidades ao fim da P02. Sem nota nesta etapa.
+**Próxima entrega.** Saídas estruturadas de negócio com JSON Schema e Pydantic. Preservar o contrato público e testar saídas inválidas. Avaliar as novidades ao final da fase. A comparação de qualidade da v2 ainda exige um modelo real e casos inéditos. Sem nota nesta etapa.
 
 **Nas fases parcialmente implementadas**, avaliar apenas a parte adicionada. Por exemplo, na [P09](#retomada-da-p09), o protótipo de aprovação já existe. As perguntas poderão abordar como a nova integração retoma a execução após uma decisão.
 
@@ -18,7 +18,7 @@ Atualizado em 13/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · 
 |---|---|---|
 | P00 | FastAPI, serviços, repositórios, modelos, quatro migrations Alembic, Compose e pytest. API de empresas, clientes, produtos e pedidos. | Instalação, dados sintéticos, migrations e contratos exercitados. Prova retroativa dispensada. |
 | P01 | Laboratório offline com 104 exemplos, tokenização, cosseno, regras, modelo linear e matriz de confusão. | Laboratório concluído em `39308e2`. Sem avaliação retroativa, por orientação de João. |
-| P02 | Gateway, adaptador OpenAI, simulador determinístico, contrato interno tipado e tratamento de timeout. | Prompts versionados, saídas estruturadas de negócio, streaming, cancelamento, tokens e custo. |
+| P02 | Gateway, adaptador OpenAI, simulador determinístico, contrato interno tipado e tratamento de timeout. Prompts v1 e v2 com hash no checkpoint. | Saídas estruturadas de negócio, streaming, cancelamento, tokens e custo. |
 | P03 | Consultas `get_product_stock` e `get_customer_orders` com entradas tipadas. | Registro de ferramentas, autorização por ação, testes negativos e ERP simulado. |
 | P04–P05 | Sem pipeline RAG identificado. | Ingestão, recuperação com isolamento, citações e avaliação de busca. |
 | P06 | Conversas e mensagens persistidas. O agente recupera até 20 mensagens. | Orçamento de contexto, resumos, consentimento, expiração, exclusão e testes de isolamento. |

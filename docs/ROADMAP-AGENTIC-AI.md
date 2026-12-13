@@ -8,7 +8,7 @@
 
 **Desenvolvimento — P09, aprovação humana.** Já temos API, ferramentas de estoque e pedidos, histórico, grafo, checkpoints configurados e controle de execuções. O [protótipo de aprovação](../app/ai/hitl/graph.py) pausa, recebe a decisão e simula o resultado. O [agente principal](../app/ai/agent.py) ainda trata a interrupção como erro. Na P09, conectar esses fluxos e retomar a mesma execução com segurança.
 
-**P02 em andamento.** A [primeira aula](estudos/P02/BASE.md) introduz o gateway. O [laboratório](estudos/P02/IMPLEMENTACAO.md) mostra o contrato, o adaptador e o simulador. [38 testes aprovados](estudos/P02/EVIDENCIAS.md). Próxima entrega da fase: versionamento das instruções do agente.
+**P02 em andamento.** A [aula 2](estudos/P02/BASE.md) e o [laboratório](estudos/P02/IMPLEMENTACAO.md) mostram como selecionar e reverter prompts por execução. A v1 continua padrão e a v2 é experimental. [47 testes passaram](estudos/P02/EVIDENCIAS.md). A próxima entrega aborda saídas estruturadas de negócio.
 
 ### Estado e regras de execução
 
