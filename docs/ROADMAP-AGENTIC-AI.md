@@ -4,9 +4,11 @@
 
 ## Onde retomar
 
-**P04 — Document AI, Data Engineering e RAG.** Em 13/12/2026, João escolheu começar pela primeira fase sem implementação. O [laboratório de ingestão](estudos/P04/IMPLEMENTACAO.md) já identifica empresa, fonte e página. A persistência e o histórico de versões foram entregues em 22/12/2026. Continuar pela exclusão conforme o [progresso](estudos/PROGRESS.md). A P02 e a P03 continuam parciais, com pendências registradas para outra etapa.
+**P04 — Document AI, Data Engineering e RAG.** Em 13/12/2026, João escolheu começar pela primeira fase sem implementação. O [laboratório de ingestão](estudos/P04/IMPLEMENTACAO.md) já identifica empresa, fonte e página. A persistência e o histórico de versões foram entregues em 22/12/2026. Continuar conforme o [progresso](estudos/PROGRESS.md). A P02 e a P03 continuam parciais, com pendências registradas para outra etapa.
 
 **Fluxo de trabalho.** Explicar e demonstrar somente a funcionalidade nova durante a implementação. Evitar revisões e questionários retroativos. João autorizou o commit, push e merge automáticos das entregas do ChatAI em `master`. Após revisar as alterações e validar a suíte, publicar a branch, integrar sem sobrescrever alterações remotas e confirmar o resultado no GitHub. A integração técnica não concede nota nem encerra uma fase parcial.
+
+**Formato das aulas, atualizado em 22/12/2026.** Aula, código comentado e 5 perguntas somente em temas de IA, com avanço a partir de 4 acertos. Banco, API, infraestrutura e demais complementos são implementados direto. Cada passo usa uma branch própria, com PR e merge em `master`. Esta regra prevalece sobre as 10 perguntas citadas abaixo.
 
 ### Estado e regras de execução
 
