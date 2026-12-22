@@ -23,3 +23,17 @@ Implementação `d00943d`, branch `codex/p04-persistencia`.
 | `upgrade head`, `downgrade -1`, `upgrade head` e `check` do Alembic em contêiner vazio | Concluídos, sem diferenças |
 
 A primeira importação simultânea passa mesmo sem o bloqueio explícito, porque o `INSERT` concorrente já espera a transação aberta. O bloqueio é necessário a partir da segunda versão. Não foram testados downgrade com dados, volume, desempenho ou reinício do servidor PostgreSQL. A migration não foi aplicada ao banco local de desenvolvimento.
+
+# P04 · Complementos e aula 3, execução de 22/12/2026
+
+Exclusão no PR #2, com 64 testes aprovados. API de documentos no PR #3, com 70. Embeddings na branch `codex/p04-embeddings`, com `80 passed in 19.30s` e `alembic check` sem diferenças em banco descartável.
+
+Laboratório com o embedder offline, que compara palavras:
+
+| Pergunta | Maior nota | Trecho |
+|---|---:|---|
+| Qual é o prazo para solicitar a troca? | 0,730 | Prazo de 15 dias, correto |
+| Em quantos dias posso devolver um produto? | 0,098 | Prazo de 15 dias, correto, mas só pela palavra "dias" |
+| A loja abre no domingo? | 0,158 | Título da política, sem relação com a pergunta |
+
+A pergunta sem resposta recebeu nota maior que a segunda, que tem resposta. Nenhuma chamada foi feita à OpenAI, então a qualidade de embeddings reais não foi medida. A migration não foi aplicada ao banco local.
