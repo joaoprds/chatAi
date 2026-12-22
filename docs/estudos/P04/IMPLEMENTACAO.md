@@ -25,4 +25,8 @@ Em `/api/v1/companies/{company_id}/documents/{key}`, `PUT` importa o JSON de pá
 
 O [contrato de embeddings](../../../app/ai/embeddings.py) isola o provedor. O [serviço de recuperação](../../../app/services/retrieval_service.py) indexa os trechos que faltam e busca os mais próximos. O [embedder offline](../../../app/ai/fake_embedder.py) só compara palavras em comum e serve para testes.
 
-Rode `python -m labs.documents.search` para ver as notas sem custo. Com `--openai`, o mesmo laboratório envia a política fictícia e três perguntas à OpenAI e gera uma cobrança pequena. A busca ainda não está ligada à API nem ao assistente.
+Rode `python -m labs.documents.search` para ver as notas sem custo. Com `--openai`, o mesmo laboratório envia a política fictícia e três perguntas à OpenAI e gera uma cobrança pequena. A busca ainda não está ligada ao assistente.
+
+## Complemento · Indexação ao importar
+
+`PUT` salva o documento e depois gera os embeddings, o que envia o texto dos trechos à OpenAI. O campo `indexed` informa se ele já pode ser encontrado na busca. Se o provedor falhar, o documento continua salvo e o reenvio do mesmo conteúdo tenta de novo.
