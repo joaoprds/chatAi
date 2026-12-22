@@ -11,6 +11,7 @@ from app.services.document_service import DocumentService
 
 @dataclass(frozen=True)
 class SearchHit:
+    id: int
     key: str
     version: int
     page: int
@@ -72,7 +73,7 @@ class RetrievalService:
         )
         rows = self.db.execute(
             select(
-                Document.key, DocumentVersion.number, DocumentChunk.page,
+                DocumentChunk.id, Document.key, DocumentVersion.number, DocumentChunk.page,
                 DocumentChunk.paragraph, DocumentChunk.text, (1 - distance).label("score"),
             )
             .join(DocumentVersion, DocumentVersion.document_id == Document.id)

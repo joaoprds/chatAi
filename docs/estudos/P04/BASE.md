@@ -33,3 +33,13 @@ Referências: [INSERT ... ON CONFLICT](https://www.postgresql.org/docs/17/sql-in
 **Limites.** A busca sempre devolve os mais próximos, mesmo sem relação com a pergunta. Abstenção, busca híbrida e métricas de recuperação ficam na P05. A busca é exata, sem índice aproximado.
 
 Referências para estudo: [pgvector](https://github.com/pgvector/pgvector) e [embeddings na OpenAI](https://platform.openai.com/docs/guides/embeddings).
+
+## Aula 4 · RAG no assistente
+
+**Problema.** O modelo não conhece as políticas da empresa e pode inventar uma resposta.
+
+**Conceitos.** RAG recupera trechos, coloca-os no contexto e gera a resposta a partir deles. *Grounding* é apoiar a resposta nesses trechos. *Abstenção* é admitir que nenhum responde. Aqui a busca é uma ferramenta, então o modelo decide quando pesquisar.
+
+**Aceite.** O prompt v3 oferece a busca, e v1 e v2 continuam iguais. A API devolve as fontes citadas, montadas pelo código. Citar uma fonte não recuperada na execução encerra em falha. A empresa vem do servidor, nunca do modelo.
+
+**Ameaças e limites.** Um documento pode conter instruções maliciosas (injeção indireta). O prompt manda tratá-lo como dado, o que reduz o risco sem eliminá-lo. O código confere se a fonte existe, não se ela sustenta a frase.

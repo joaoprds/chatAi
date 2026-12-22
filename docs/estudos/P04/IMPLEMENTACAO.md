@@ -30,3 +30,9 @@ Rode `python -m labs.documents.search` para ver as notas sem custo. Com `--opena
 ## Complemento · Indexação ao importar
 
 `PUT` salva o documento e depois gera os embeddings, o que envia o texto dos trechos à OpenAI. O campo `indexed` informa se ele já pode ser encontrado na busca. Se o provedor falhar, o documento continua salvo e o reenvio do mesmo conteúdo tenta de novo.
+
+## Aula 4 · RAG no assistente
+
+O [grafo](../../../app/ai/graph.py) guarda os trechos recuperados no estado da execução. As [citações](../../../app/ai/citations.py) são conferidas antes de salvar a resposta. O [prompt v3](../../../app/ai/prompts/v3.txt) ensina quando buscar, como citar e quando admitir que não encontrou.
+
+Para usar, rode `python -m alembic upgrade head`, defina `ASSISTANT_PROMPT_VERSION=v3` no `.env` e inicie com `python -m uvicorn app.main:app`. Em `/docs`, importe a política com `PUT` e pergunte ao assistente. Isso usa a OpenAI e gera cobrança.

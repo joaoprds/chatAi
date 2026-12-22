@@ -41,3 +41,27 @@ tools = [
         },
     }
 ]
+
+search_documents = {
+    "name": "search_documents",
+    "description": (
+        "Search the company's documents, such as policies, deadlines and "
+        "procedures. Returns the closest passages, which may be unrelated."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "question": {
+                "type": "string",
+                "description": "A complete question, understandable without the conversation."
+            }
+        },
+        "required": ["question"],
+        "additionalProperties": False
+    },
+}
+
+
+def tools_for(prompt_version: str) -> list[dict]:
+    """Offer document search only with the instructions that teach how to cite."""
+    return [*tools, search_documents] if prompt_version == "v3" else tools
