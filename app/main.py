@@ -4,6 +4,7 @@ from app.api.companies import router as companies_router
 from app.api.customers import router as customers_router
 from app.api.products import router as products_router
 from app.api.order import router as orders_router
+from app.api.documents import router as documents_router
 from app.api.assistant import router as assistant_router
 from app.api.agent_executions import (
     router as agent_executions_router,
@@ -20,6 +21,7 @@ app.include_router(companies_router, prefix="/api/v1")
 app.include_router(customers_router, prefix="/api/v1")
 app.include_router(products_router, prefix="/api/v1")
 app.include_router(orders_router, prefix="/api/v1")
+app.include_router(documents_router, prefix="/api/v1")
 app.include_router(
     assistant_router,
     prefix="/api/v1",
