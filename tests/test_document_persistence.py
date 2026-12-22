@@ -4,7 +4,7 @@ import pytest
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from app.models import Company, Document, DocumentChunk, DocumentVersion
+from app.models import Company, Document, DocumentChunk
 from app.services.document_service import DocumentService
 
 KEY = "politica-trocas"
@@ -60,6 +60,55 @@ def test_invalid_input_writes_nothing(inventory, key, raw):
     assert inventory.scalar(select(func.count()).select_from(Document)) == 0
 
 
+def test_delete_erases_history_only_for_that_company(inventory):
+    service = DocumentService(inventory)
+    for raw in (V15, V30):
+        service.ingest(1, KEY, "p.json", raw)
+    service.ingest(1, "outra-politica", "o.json", V15)
+    service.ingest(2, KEY, "p.json", V15)
+
+    assert service.delete(1, KEY)
+    assert not service.delete(1, KEY)
+    inventory.commit()
+
+    assert service.get_version(1, KEY) is None
+    assert service.get_version(1, KEY, number=1) is None
+    assert len(service.get_version(1, "outra-politica").chunks) == 3
+    assert len(service.get_version(2, KEY).chunks) == 3
+    assert inventory.scalar(select(func.count()).select_from(DocumentChunk)) == 6
+    assert service.ingest(1, KEY, "p.json", V30)[0].number == 1
+
+
+def test_import_waits_for_open_deletion(postgres):
+    """Uses committed data on two real connections, so it cleans up after itself."""
+    company = 902
+
+    def reimport():
+        with Session(postgres) as db:
+            version, created = DocumentService(db).ingest(company, KEY, "p.json", V15)
+            db.commit()
+            return version.number, created
+
+    with Session(postgres) as setup:
+        setup.add(Company(id=company, name="Exclusao", document="TEST-902"))
+        setup.flush()
+        DocumentService(setup).ingest(company, KEY, "p.json", V15)
+        setup.commit()
+    try:
+        with ThreadPoolExecutor(1) as pool, Session(postgres) as deleting:
+            assert DocumentService(deleting).delete(company, KEY)
+            waiting = pool.submit(reimport)
+            with pytest.raises(TimeoutError):
+                waiting.result(timeout=1)
+            deleting.commit()
+            assert waiting.result(timeout=10) == (1, True)
+    finally:
+        with Session(postgres) as cleanup:
+            DocumentService(cleanup).delete(company, KEY)
+            cleanup.execute(delete(Company).where(Company.id == company))
+            cleanup.commit()
+
+
 @pytest.mark.parametrize("already_imported", [False, True])
 def test_concurrent_imports_get_distinct_versions(postgres, already_imported):
     """Uses committed data on two real connections, so it cleans up after itself."""
@@ -91,10 +140,6 @@ def test_concurrent_imports_get_distinct_versions(postgres, already_imported):
             assert "15 dias" in DocumentService(reader).get_version(company, KEY, expected).chunks[1].text
     finally:
         with Session(postgres) as cleanup:
-            documents = select(Document.id).where(Document.company_id == company)
-            versions = select(DocumentVersion.id).where(DocumentVersion.document_id.in_(documents))
-            cleanup.execute(delete(DocumentChunk).where(DocumentChunk.version_id.in_(versions)))
-            cleanup.execute(delete(DocumentVersion).where(DocumentVersion.document_id.in_(documents)))
-            cleanup.execute(delete(Document).where(Document.company_id == company))
+            DocumentService(cleanup).delete(company, KEY)
             cleanup.execute(delete(Company).where(Company.id == company))
             cleanup.commit()
