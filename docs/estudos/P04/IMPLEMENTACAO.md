@@ -20,3 +20,9 @@ Para reproduzir, rode `python -m pytest tests/test_document_persistence.py -q` c
 ## Complemento · API de documentos
 
 Em `/api/v1/companies/{company_id}/documents/{key}`, `PUT` importa o JSON de páginas com o parâmetro `source`, `GET` devolve a versão atual ou a indicada em `version`, e `DELETE` apaga todo o histórico. `PUT` responde 201 ao criar uma versão e 200 quando o conteúdo já é o atual. A autorização por empresa continua pendente na P12.
+
+## Aula 3 · Embeddings e busca vetorial
+
+O [contrato de embeddings](../../../app/ai/embeddings.py) isola o provedor. O [serviço de recuperação](../../../app/services/retrieval_service.py) indexa os trechos que faltam e busca os mais próximos. O [embedder offline](../../../app/ai/fake_embedder.py) só compara palavras em comum e serve para testes.
+
+Rode `python -m labs.documents.search` para ver as notas sem custo. Com `--openai`, o mesmo laboratório envia a política fictícia e três perguntas à OpenAI e gera uma cobrança pequena. A busca ainda não está ligada à API nem ao assistente.

@@ -4,7 +4,7 @@ Atualizado em 22/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · 
 
 ## Próxima sessão
 
-**P04 em andamento.** A primeira entrega, `a314e10`, importa documentos sintéticos em memória. Consulte [implementação](P04/IMPLEMENTACAO.md) e [evidências](P04/EVIDENCIAS.md). A segunda, `d00943d`, persiste documentos, versões e trechos no PostgreSQL. As perguntas da aula 2 foram encerradas por orientação de João, porque o tema é complementar. A primeira rodada teve 2 de 5, sem efeito sobre o avanço. A exclusão remove o documento com todo o histórico. A API permite importar, consultar e excluir documentos, com limite de 1 MB e ainda sem autenticação. Próxima entrega: embeddings.
+**P04 em andamento.** A primeira entrega, `a314e10`, importa documentos sintéticos em memória. Consulte [implementação](P04/IMPLEMENTACAO.md) e [evidências](P04/EVIDENCIAS.md). A segunda, `d00943d`, persiste documentos, versões e trechos no PostgreSQL. As perguntas da aula 2 foram encerradas por orientação de João, porque o tema é complementar. A primeira rodada teve 2 de 5, sem efeito sobre o avanço. A exclusão remove o documento com todo o histórico. A API permite importar, consultar e excluir documentos, com limite de 1 MB e ainda sem autenticação. A aula 3 acrescentou embeddings e busca vetorial. Avaliação: 5 perguntas aplicadas, aguardando respostas. Próxima entrega: ligar a busca ao assistente, para responder com a fonte.
 
 **P02 e P03 parciais.** O gateway e o versionamento foram criados em `11ee9c2` e `a5480dc`. A integração direta com o modelo e as ferramentas de consulta já existiam em `a2135d5`. As pendências dessas fases ficam no inventário. Sem prova retroativa, nota ou conclusão presumida.
 
@@ -18,7 +18,7 @@ Atualizado em 22/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · 
 | P01 | Laboratório offline com 104 exemplos, tokenização, cosseno, regras, modelo linear e matriz de confusão. | Laboratório concluído em `39308e2`. Sem avaliação retroativa, por orientação de João. |
 | P02 | Gateway, adaptador OpenAI, simulador determinístico, contrato interno tipado e tratamento de timeout. Prompts v1 e v2 com hash no checkpoint. | Saídas estruturadas de negócio, streaming, cancelamento, tokens e custo. |
 | P03 | Consultas `get_product_stock` e `get_customer_orders` com entradas tipadas. | Registro de ferramentas, autorização por ação, testes negativos e ERP simulado. |
-| P04 | Laboratório local de ingestão. Documentos, versões e trechos persistidos por empresa, com bloqueio de importações simultâneas. | Embeddings, reindexação, documentos digitalizados e recuperação rastreável. |
+| P04 | Laboratório local de ingestão. Documentos, versões e trechos persistidos por empresa, com bloqueio de importações simultâneas, API e exclusão. Embeddings e busca vetorial. | Indexação automática, busca ligada ao assistente e documentos digitalizados. |
 | P05 | Ainda não iniciada. | Busca híbrida, isolamento na recuperação, citações e avaliação. |
 | P06 | Conversas e mensagens persistidas. O agente recupera até 20 mensagens. | Orçamento de contexto, resumos, consentimento, expiração, exclusão e testes de isolamento. |
 | P07 | LangGraph com nós de agente e ferramentas, roteamento e limite de recursão de 15. | Rotas de esclarecimento e RAG, regras determinísticas e testes dos limites. |

@@ -5,7 +5,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.domain.document_parser import parse_document
-from app.models import Document, DocumentChunk, DocumentVersion
+from app.models import ChunkEmbedding, Document, DocumentChunk, DocumentVersion
 
 
 class DocumentService:
@@ -75,6 +75,8 @@ class DocumentService:
             return False
 
         versions = select(DocumentVersion.id).where(DocumentVersion.document_id == document_id)
+        chunks = select(DocumentChunk.id).where(DocumentChunk.version_id.in_(versions))
+        self.db.execute(delete(ChunkEmbedding).where(ChunkEmbedding.chunk_id.in_(chunks)))
         self.db.execute(delete(DocumentChunk).where(DocumentChunk.version_id.in_(versions)))
         self.db.execute(delete(DocumentVersion).where(DocumentVersion.document_id == document_id))
         self.db.execute(delete(Document).where(Document.id == document_id))

@@ -21,3 +21,15 @@ Referências consultadas em 13/12/2026: [recuperação de documentos no LangChai
 **Ameaças e limites.** A empresa vem do chamador, e a autorização continua pendente (P12). Exclusão, reindexação, embeddings e busca ficam para as próximas entregas.
 
 Referências: [INSERT ... ON CONFLICT](https://www.postgresql.org/docs/17/sql-insert.html) e [bloqueio de linhas](https://www.postgresql.org/docs/17/explicit-locking.html) no PostgreSQL 17.
+
+## Aula 3 · Embeddings e busca vetorial
+
+**Problema.** Encontrar o trecho que responde a uma pergunta mesmo quando as palavras são diferentes.
+
+**Conceitos.** Um *embedding* representa o texto como vetor. A *similaridade de cosseno* compara a direção de dois vetores. *Top-k* são os trechos mais próximos. Vetores de modelos diferentes não são comparáveis, por isso cada um registra o modelo de origem.
+
+**Aceite.** Filtrar empresa e versão atual antes de ordenar. Devolver documento, versão, página e parágrafo. Não repetir chamadas para trechos já indexados. Excluir os vetores junto com o documento. Recusar resposta incompleta do provedor.
+
+**Limites.** A busca sempre devolve os mais próximos, mesmo sem relação com a pergunta. Abstenção, busca híbrida e métricas de recuperação ficam na P05. A busca é exata, sem índice aproximado.
+
+Referências para estudo: [pgvector](https://github.com/pgvector/pgvector) e [embeddings na OpenAI](https://platform.openai.com/docs/guides/embeddings).

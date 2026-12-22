@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import DateTime, ForeignKey, String, Text, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -56,3 +57,15 @@ class DocumentChunk(Base):
     page: Mapped[int] = mapped_column(nullable=False)
     paragraph: Mapped[int] = mapped_column(nullable=False)
     text: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class ChunkEmbedding(Base):
+    """Derived data: it can always be rebuilt from the chunk text."""
+
+    __tablename__ = "chunk_embeddings"
+
+    chunk_id: Mapped[int] = mapped_column(
+        ForeignKey("document_chunks.id"), primary_key=True,
+    )
+    model: Mapped[str] = mapped_column(String(100), primary_key=True)
+    vector: Mapped[list[float]] = mapped_column(Vector(1536), nullable=False)
