@@ -15,4 +15,8 @@ O encerramento do processo descarta os dados. Para retirar o laboratório, rever
 
 Implementação `d00943d`. O [serviço](../../../app/services/document_service.py) valida o arquivo, cria e bloqueia a identidade, compara o hash com a versão atual e insere a próxima versão. Os [modelos](../../../app/models/document.py) definem as três tabelas, e o [separador de trechos](../../../app/domain/document_parser.py) passou a ser compartilhado com o laboratório em memória.
 
-Para reproduzir, rode `python -m pytest tests/test_document_persistence.py -q` com o Docker ativo. Para criar as tabelas no banco local, rode `python -m alembic upgrade head`. Para voltar atrás, `python -m alembic downgrade c9ecf102ecca` remove as tabelas e seus dados. Ainda não há endpoint.
+Para reproduzir, rode `python -m pytest tests/test_document_persistence.py -q` com o Docker ativo. Para criar as tabelas no banco local, rode `python -m alembic upgrade head`. Para voltar atrás, `python -m alembic downgrade c9ecf102ecca` remove as tabelas e seus dados.
+
+## Complemento · API de documentos
+
+Em `/api/v1/companies/{company_id}/documents/{key}`, `PUT` importa o JSON de páginas com o parâmetro `source`, `GET` devolve a versão atual ou a indicada em `version`, e `DELETE` apaga todo o histórico. `PUT` responde 201 ao criar uma versão e 200 quando o conteúdo já é o atual. A autorização por empresa continua pendente na P12.
