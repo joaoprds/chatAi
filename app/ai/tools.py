@@ -2,10 +2,13 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
 from app.models import Product, Customer, Order
+from app.ai.embeddings import Embedder
 from app.ai.schemas import (
     GetProductStockInput,
     GetCustomerOrdersInput,
+    SearchDocumentsInput,
 )
+from app.services.retrieval_service import RetrievalService
 
 
 def get_product_stock(
@@ -92,5 +95,30 @@ def get_customer_orders(
                 ]
             }
             for order in orders
+        ]
+    }
+
+
+def search_documents(
+    db: Session,
+    company_id: int,
+    params: SearchDocumentsInput,
+    embedder: Embedder,
+) -> dict:
+
+    hits = RetrievalService(db, embedder).search(company_id, params.question)
+
+    return {
+        "success": True,
+        "passages": [
+            {
+                "id": hit.id,
+                "key": hit.key,
+                "version": hit.version,
+                "page": hit.page,
+                "paragraph": hit.paragraph,
+                "text": hit.text,
+            }
+            for hit in hits
         ]
     }

@@ -37,3 +37,9 @@ Laboratório com o embedder offline, que compara palavras:
 | A loja abre no domingo? | 0,158 | Título da política, sem relação com a pergunta |
 
 A pergunta sem resposta recebeu nota maior que a segunda, que tem resposta. Nenhuma chamada foi feita à OpenAI, então a qualidade de embeddings reais não foi medida. A migration não foi aplicada ao banco local.
+
+# P04 · Aula 4, execução de 22/12/2026
+
+Indexação ao importar no PR #5, com 81 testes. RAG na branch `codex/p04-rag-assistente`, com `90 passed in 30.51s`.
+
+Os [testes](../../../tests/test_rag.py) cobrem fonte correta para duas empresas, fonte inventada, abstenção, tentativa de escolher a empresa pelos argumentos, histórico sem marcadores e prompts antigos sem acesso à busca. O modelo e os embeddings são simulados. Não foi medido se o modelo real pesquisa, cita, se abstém ou resiste a instruções dentro de documentos.

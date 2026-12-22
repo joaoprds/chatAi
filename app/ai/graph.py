@@ -7,7 +7,7 @@ from langgraph.runtime import Runtime
 from app.ai.state import AgentState, AgentContext
 from app.ai.gateway import Answer, GenerateRequest, ToolResult
 from app.ai.prompts import get_prompt
-from app.ai.tool_definitions import tools
+from app.ai.tool_definitions import tools_for
 from app.ai.agent import execute_tool
 
 
@@ -28,7 +28,7 @@ def agent_node(state: AgentState, runtime: Runtime[AgentContext]):
     request = GenerateRequest(
         instructions=prompt.instructions,
         messages=state["input_items"],
-        tools=tools,
+        tools=tools_for(prompt.version),
     )
     reply = gateway.generate(request)
     if isinstance(reply, Answer):
@@ -57,6 +57,7 @@ def tools_node(
         )
 
     results = []
+    sources = list(state.get("sources", []))
 
     for tool_call in state["pending_calls"]:
 
@@ -65,7 +66,9 @@ def tools_node(
             company_id=state["company_id"],
             tool_name=tool_call["name"],
             arguments=tool_call["arguments"],
+            embedder=runtime.context.get("embedder"),
         )
+        sources += result.get("passages", [])
 
         tool_result = ToolResult(
             call_id=tool_call["call_id"],
@@ -78,6 +81,7 @@ def tools_node(
             state["input_items"] + results
         ),
         "pending_calls": [],
+        "sources": sources,
         "tool_rounds": state["tool_rounds"] + 1,
     }
 

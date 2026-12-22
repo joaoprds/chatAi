@@ -8,7 +8,9 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.ai.checkpoint import get_checkpointer
-from app.ai.client import get_gateway
+from app.ai.citations import cited_sources, strip_citations
+from app.ai.client import get_embedder, get_gateway
+from app.ai.embeddings import Embedder
 from app.ai.gateway import LLMGateway
 from app.ai.prompts import get_prompt
 from app.core.config import settings
@@ -16,11 +18,13 @@ from app.core.config import settings
 from app.ai.schemas import (
     GetProductStockInput,
     GetCustomerOrdersInput,
+    SearchDocumentsInput,
 )
 
 from app.ai.tools import (
     get_product_stock,
     get_customer_orders,
+    search_documents,
 )
 
 from app.models import (
@@ -44,6 +48,7 @@ def execute_tool(
     company_id: int,
     tool_name: str,
     arguments: str,
+    embedder: Embedder | None = None,
 ) -> dict:
 
     try:
@@ -73,6 +78,19 @@ def execute_tool(
                 params=params,
             )
 
+        if tool_name == "search_documents" and embedder is not None:
+
+            params = SearchDocumentsInput.model_validate(
+                parsed_arguments
+            )
+
+            return search_documents(
+                db=db,
+                company_id=company_id,
+                params=params,
+                embedder=embedder,
+            )
+
         return {
             "success": False,
             "message": "Unknown tool.",
@@ -99,6 +117,7 @@ def run_agent(
     conversation_id: int | None = None,
     *,
     gateway: LLMGateway | None = None,
+    embedder: Embedder | None = None,
 ) -> dict:
 
     from app.ai.graph import build_agent_graph
@@ -148,7 +167,7 @@ def run_agent(
     input_items = [
         {
             "role": message.role,
-            "content": message.content,
+            "content": strip_citations(message.content),
         }
         for message in reversed(history)
     ]
@@ -199,6 +218,7 @@ def run_agent(
         "pending_calls": [],
         "answer": "",
         "tool_rounds": 0,
+        "sources": [],
     }
 
     try:
@@ -215,6 +235,11 @@ def run_agent(
 
         # 7. Execute LangGraph
 
+        if prompt.version != "v3":
+            embedder = None
+        elif embedder is None:
+            embedder = get_embedder()
+
         with get_checkpointer() as checkpointer:
 
             agent_graph = build_agent_graph(
@@ -226,6 +251,7 @@ def run_agent(
                 context={
                     "db": db,
                     "gateway": gateway if gateway is not None else get_gateway(),
+                    "embedder": embedder,
                 },
                 config=graph_config, # pyright: ignore[reportArgumentType]
             )
@@ -238,6 +264,12 @@ def run_agent(
             )
 
         answer = result["answer"]
+
+        sources = (
+            cited_sources(answer, result["sources"])
+            if prompt.version == "v3"
+            else []
+        )
 
         # 8. Save assistant response
 
@@ -264,6 +296,7 @@ def run_agent(
             "conversation_id": current_conversation_id,
             "execution_id": execution_id,
             "answer": answer,
+            "sources": sources,
         }
 
     except Exception as exc:

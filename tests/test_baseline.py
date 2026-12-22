@@ -78,7 +78,8 @@ def test_assistant_stock_contract(inventory, monkeypatch):
         response = client.post(path, json={"message": "Saldo de PROD-001?"})
         assert response.status_code == 200, response.text
         body = response.json()
-        assert set(body) == {"conversation_id", "execution_id", "answer"}
+        assert set(body) == {"conversation_id", "execution_id", "answer", "sources"}
+        assert body["sources"] == []
         assert isinstance(body["conversation_id"], int)
         assert body["answer"] == "100 unidades"
         execution_id = body["execution_id"]
