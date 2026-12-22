@@ -1,10 +1,10 @@
 # Progresso do ChatAI
 
-Atualizado em 13/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · Código analisado em `master` no commit `a2135d5`.
+Atualizado em 22/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · Código analisado em `master` no commit `a2135d5`.
 
 ## Próxima sessão
 
-**P04 em andamento.** A primeira entrega, `a314e10`, importa documentos sintéticos em memória. Consulte [implementação](P04/IMPLEMENTACAO.md) e [evidências](P04/EVIDENCIAS.md). Próxima entrega inédita: persistir documentos, versões e trechos no PostgreSQL com uma identidade estável por empresa. Sem avaliação nesta etapa.
+**P04 em andamento.** A primeira entrega, `a314e10`, importa documentos sintéticos em memória. Consulte [implementação](P04/IMPLEMENTACAO.md) e [evidências](P04/EVIDENCIAS.md). A segunda, `d00943d`, persiste documentos, versões e trechos no PostgreSQL. Avaliação da aula 2: 5 perguntas aplicadas, aguardando respostas. Próxima entrega: exclusão de documentos e seus trechos.
 
 **P02 e P03 parciais.** O gateway e o versionamento foram criados em `11ee9c2` e `a5480dc`. A integração direta com o modelo e as ferramentas de consulta já existiam em `a2135d5`. As pendências dessas fases ficam no inventário. Sem prova retroativa, nota ou conclusão presumida.
 
@@ -18,7 +18,7 @@ Atualizado em 13/12/2026. [Roadmap e avaliações](../ROADMAP-AGENTIC-AI.md) · 
 | P01 | Laboratório offline com 104 exemplos, tokenização, cosseno, regras, modelo linear e matriz de confusão. | Laboratório concluído em `39308e2`. Sem avaliação retroativa, por orientação de João. |
 | P02 | Gateway, adaptador OpenAI, simulador determinístico, contrato interno tipado e tratamento de timeout. Prompts v1 e v2 com hash no checkpoint. | Saídas estruturadas de negócio, streaming, cancelamento, tokens e custo. |
 | P03 | Consultas `get_product_stock` e `get_customer_orders` com entradas tipadas. | Registro de ferramentas, autorização por ação, testes negativos e ERP simulado. |
-| P04 | Laboratório local de ingestão por empresa e arquivo, hash, página, parágrafo e substituição da cópia atual. | Persistência, versões, exclusão, reindexação, documentos digitalizados e recuperação rastreável. |
+| P04 | Laboratório local de ingestão. Documentos, versões e trechos persistidos por empresa, com bloqueio de importações simultâneas. | Endpoint, exclusão, embeddings, reindexação, documentos digitalizados e recuperação rastreável. |
 | P05 | Ainda não iniciada. | Busca híbrida, isolamento na recuperação, citações e avaliação. |
 | P06 | Conversas e mensagens persistidas. O agente recupera até 20 mensagens. | Orçamento de contexto, resumos, consentimento, expiração, exclusão e testes de isolamento. |
 | P07 | LangGraph com nós de agente e ferramentas, roteamento e limite de recursão de 15. | Rotas de esclarecimento e RAG, regras determinísticas e testes dos limites. |

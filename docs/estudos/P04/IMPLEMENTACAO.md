@@ -10,3 +10,9 @@ Execute `python -m labs.documents.ingest` na raiz com o ambiente da P00. O [arqu
 Para reproduzir o teste de isolamento, rode `python -m pytest tests/test_documents.py -q`. Ele importa a mesma política para duas empresas e altera o prazo para uma delas.
 
 O encerramento do processo descarta os dados. Para retirar o laboratório, reverta `a314e10` em uma branch de trabalho e atualize as referências da documentação. Não houve migration ou alteração da aplicação.
+
+## Aula 2 · Persistência no PostgreSQL
+
+Implementação `d00943d`. O [serviço](../../../app/services/document_service.py) valida o arquivo, cria e bloqueia a identidade, compara o hash com a versão atual e insere a próxima versão. Os [modelos](../../../app/models/document.py) definem as três tabelas, e o [separador de trechos](../../../app/domain/document_parser.py) passou a ser compartilhado com o laboratório em memória.
+
+Para reproduzir, rode `python -m pytest tests/test_document_persistence.py -q` com o Docker ativo. Para criar as tabelas no banco local, rode `python -m alembic upgrade head`. Para voltar atrás, `python -m alembic downgrade c9ecf102ecca` remove as tabelas e seus dados. Ainda não há endpoint.
