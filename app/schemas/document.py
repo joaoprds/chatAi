@@ -19,3 +19,8 @@ class DocumentVersionResponse(BaseModel):
     digest: str
     created_at: datetime
     chunks: list[ChunkResponse]
+
+
+class DocumentImportResponse(DocumentVersionResponse):
+    # False means the document is saved but not searchable. Send it again to retry.
+    indexed: bool = False

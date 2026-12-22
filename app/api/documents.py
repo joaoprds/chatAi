@@ -1,13 +1,21 @@
+import logging
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request, Response, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.ai.client import get_embedder
+from app.ai.embeddings import Embedder
+from app.ai.gateway import GatewayError
 from app.api.deps import get_db
 from app.models import Company
-from app.schemas.document import DocumentVersionResponse
+from app.schemas.document import DocumentImportResponse, DocumentVersionResponse
 from app.services.document_service import DocumentService
+from app.services.retrieval_service import RetrievalService
 
+
+logger = logging.getLogger(__name__)
 
 MAX_BYTES = 1_000_000
 
@@ -31,8 +39,8 @@ async def read_body(request: Request) -> bytes:
 
 @router.put(
     "",
-    response_model=DocumentVersionResponse,
-    responses={201: {"model": DocumentVersionResponse, "description": "New version created"}},
+    response_model=DocumentImportResponse,
+    responses={201: {"model": DocumentImportResponse, "description": "New version created"}},
     openapi_extra={"requestBody": {"required": True, "content": {"application/json": {
         "schema": {
             "type": "object",
@@ -48,6 +56,7 @@ def import_document(
     source: Annotated[str, Query(min_length=1, max_length=255, pattern=r"^[^\x00]*$")],
     raw: bytes = Depends(read_body),
     db: Session = Depends(get_db),
+    embedder: Embedder = Depends(get_embedder),
 ):
     if db.get(Company, company_id) is None:
         raise HTTPException(status_code=404, detail="Company not found.")
@@ -58,7 +67,18 @@ def import_document(
     db.commit()
     if created:
         response.status_code = status.HTTP_201_CREATED
-    return version
+    result = DocumentImportResponse.model_validate(version)
+
+    # The document is already saved. A provider failure must not lose it.
+    try:
+        RetrievalService(db, embedder).index(company_id, key)
+        db.commit()
+        result.indexed = True
+    except (GatewayError, IntegrityError, ValueError) as exc:
+        # The last two happen when the document is deleted during indexing.
+        db.rollback()
+        logger.warning("Document indexing failed: %s", type(exc).__name__)
+    return result
 
 
 @router.get("", response_model=DocumentVersionResponse)
