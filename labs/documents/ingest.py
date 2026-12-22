@@ -2,16 +2,8 @@
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
-from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
-
-
-class Document(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True)
-    pages: list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]] = Field(
-        min_length=1
-    )
+from app.domain.document_parser import parse_document
 
 
 @dataclass(frozen=True)
@@ -42,15 +34,10 @@ class DocumentStore:
         if previous and previous[0].digest == digest:
             return False
 
-        doc = Document.model_validate_json(raw)
-        chunks = []
-        for page_number, page in enumerate(doc.pages, start=1):
-            paragraphs = page.replace("\r\n", "\n").split("\n\n")
-            for position, text in enumerate(paragraphs, start=1):
-                if text.strip():
-                    chunks.append(Chunk(
-                        company_id, path.name, digest, page_number, position, text.strip()
-                    ))
+        chunks = [
+            Chunk(company_id, path.name, digest, *passage)
+            for passage in parse_document(raw)
+        ]
         self._documents[company_id, path.name] = tuple(chunks)
         return True
 
